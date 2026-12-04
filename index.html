@@ -17,6 +17,8 @@
       --red: #ad1930;
       --red-dark: #8d1025;
       --red-soft: #faebee;
+      --icon-accent: #8d1025;
+      --icon-accent-soft: #faebee;
       --green: #16835d;
       --green-soft: #e9f7f1;
       --amber: #a56a11;
@@ -41,6 +43,8 @@
       --red: #ed5968;
       --red-dark: #d84353;
       --red-soft: #3a252c;
+      --icon-accent: #ff8793;
+      --icon-accent-soft: #3a252c;
       --green: #62c79d;
       --green-soft: #1d342c;
       --amber: #e8b45b;
@@ -89,6 +93,43 @@
     .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand-title { margin: 0; font-size: 14px; line-height: 1.65; font-weight: 800; }
     .brand-subtitle { margin: 1px 0 0; color: var(--muted); font-size: 11px; }
+    .app-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      background: var(--page);
+      color: var(--text);
+    }
+    .splash-content { display: grid; justify-items: center; gap: 12px; padding: 24px; text-align: center; }
+    .splash-mark {
+      width: 92px;
+      height: 92px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 14px 38px rgba(146, 10, 22, .18);
+    }
+    .splash-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .splash-content strong { font-size: 16px; }
+    .splash-content span { color: var(--muted); font-size: 12px; }
+    .splash-progress { width: 116px; height: 4px; overflow: hidden; border-radius: 99px; background: var(--line); }
+    .splash-progress::after { content: ""; display: block; width: 42%; height: 100%; border-radius: inherit; background: var(--red); animation: splash-progress 1.15s ease-in-out infinite; }
+    .app-splash.is-leaving { animation: splash-exit .28s ease-in forwards; }
+    @keyframes school-logo-enter { from { opacity: 0; transform: scale(.62) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    @keyframes splash-text-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes splash-progress { from { transform: translateX(-120%); } to { transform: translateX(290%); } }
+    @keyframes splash-exit { to { opacity: 0; visibility: hidden; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .splash-mark { animation: school-logo-enter .72s cubic-bezier(.2,.8,.25,1) both; }
+      .splash-content strong { animation: splash-text-enter .48s .12s ease-out both; }
+      .splash-content span { animation: splash-text-enter .48s .22s ease-out both; }
+      .splash-progress { animation: splash-text-enter .48s .32s ease-out both; }
+    }
 
     .auth-screen {
       min-height: 100vh;
@@ -209,7 +250,17 @@
       transition: transform .16s ease, background .16s ease, border-color .16s ease, opacity .16s ease;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn:disabled { cursor: wait; opacity: .65; transform: none; }
+    .btn:disabled { cursor: wait; opacity: .82; transform: none; }
+    .button-spinner {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+      border: 2px solid currentColor;
+      border-inline-start-color: transparent;
+      border-radius: 50%;
+      animation: button-spin .7s linear infinite;
+    }
+    @keyframes button-spin { to { transform: rotate(360deg); } }
     .btn-primary { background: var(--red); color: #fff; box-shadow: 0 7px 15px rgba(200,25,36,.17); }
     .btn-primary:hover { background: var(--red-dark); }
     .btn-secondary { border-color: var(--line); background: var(--surface); color: var(--text); }
@@ -310,12 +361,14 @@
       place-items: center;
       border: 1px solid var(--line);
       border-radius: 11px;
-      background: var(--surface);
-      color: var(--muted);
+      border-color: color-mix(in srgb, var(--red) 24%, var(--line));
+      background: var(--icon-accent-soft);
+      color: var(--icon-accent);
       cursor: pointer;
     }
     .icon-button:hover { color: var(--red); background: var(--surface-soft); }
     .menu-button { display: inline-grid; }
+    .password-toggle, .search-control > .icon, .btn-secondary .icon, .btn-soft .icon { color: var(--icon-accent); }
     .content { width: min(100%, 1480px); margin: 0 auto; padding: 27px clamp(18px, 3.5vw, 48px) 48px; }
     .welcome-banner {
       position: relative;
@@ -488,6 +541,17 @@
       color: var(--muted);
       text-align: center;
       line-height: 1.9;
+    }
+    .loading-state::before {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 20px;
+      margin: 0 auto 9px;
+      border: 2px solid var(--line);
+      border-top-color: var(--red);
+      border-radius: 50%;
+      animation: button-spin .7s linear infinite;
     }
     .data-alert {
       display: flex;
@@ -730,7 +794,10 @@
         background: var(--surface);
         box-shadow: 0 12px 34px rgba(35, 18, 19, .18);
       }
-      .bottom-nav .nav-item { min-height: 48px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 4px; font-size: 9px; }
+      .bottom-nav .nav-item { min-height: 48px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 4px; background: transparent; color: var(--muted); font-size: 9px; }
+      .bottom-nav .nav-item:hover { background: var(--surface-soft); color: var(--red); }
+      .bottom-nav .nav-item.active { background: var(--red-soft); color: var(--red); font-weight: 800; }
+      .bottom-nav .nav-item.active .icon { color: var(--red); }
       .bottom-nav .nav-item .icon { width: 18px; height: 18px; }
       .content { padding-bottom: 90px; }
     }
@@ -832,6 +899,15 @@
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
   </svg>
+
+  <div id="appSplash" class="app-splash" role="status" aria-live="polite">
+    <div class="splash-content">
+      <div class="splash-mark" aria-hidden="true"><img src="/assets/logo.png" alt=""></div>
+      <strong>السويدي الدولية للتكنولوجيا التطبيقية</strong>
+      <span>جارٍ تجهيز النظام...</span>
+      <div class="splash-progress" aria-hidden="true"></div>
+    </div>
+  </div>
 
   <main id="loginScreen" class="auth-screen" hidden>
     <div class="auth-card">
@@ -1048,6 +1124,8 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const appSplashStartedAt = performance.now();
+    let splashDismissScheduled = false;
     const state = {
       user: null,
       students: [],
@@ -1062,6 +1140,26 @@
     };
 
     const translations = new Map([
+      ["جارٍ تجهيز النظام...", "Preparing the portal..."],
+      ["جارٍ التحقق...", "Signing in..."],
+      ["جارٍ تحديث البيانات...", "Updating data..."],
+      ["جارٍ حفظ كلمة المرور...", "Saving password..."],
+      ["جارٍ تغيير كلمة المرور...", "Changing password..."],
+      ["جارٍ حفظ البيانات...", "Saving student data..."],
+      ["جارٍ إنشاء الحساب...", "Creating account..."],
+      ["جارٍ تسجيل المخالفة...", "Saving violation..."],
+      ["جارٍ حذف الطالب...", "Deleting student..."],
+      ["جارٍ حذف الحساب...", "Deleting account..."],
+      ["جارٍ حذف المخالفة...", "Deleting violation..."],
+      ["جارٍ تجهيز التقرير...", "Preparing report..."],
+      ["جارٍ فتح ملف الطالب...", "Opening student profile..."],
+      ["جارٍ تسجيل الخروج...", "Signing out..."],
+      ["جارٍ تحميل الحسابات...", "Loading accounts..."],
+      ["جارٍ تحميل ملف الطالب...", "Loading student profile..."],
+      ["جارٍ تحميل ملف الطالب وسجل المتابعة...", "Loading student profile and history..."],
+      ["البيانات محدثة", "Data is up to date"],
+      ["تعذر تحديث البيانات", "Could not update data"],
+      ["بوابة المتابعة المدرسية ·", "School follow-up portal ·"],
       ["السويدي الدولية للتكنولوجيا التطبيقية", "Elsewedy International Applied Technology School"],
       ["السويدي الدولية", "Elsewedy International"],
       ["للتكنولوجيا التطبيقية", "Applied Technology School"],
@@ -1329,7 +1427,7 @@
       event.preventDefault();
       const form = event.target;
       const button = document.getElementById("resetAccountPasswordButton");
-      button.disabled = true;
+      if (!beginFormLoading(form, button, "جارٍ حفظ كلمة المرور...")) return;
       try {
         await api(`/accounts/${encodeURIComponent(form.dataset.email)}/password`, {
           method: "PUT",
@@ -1340,7 +1438,8 @@
         showToast("تم تحديث كلمة المرور. أبلغ صاحب الحساب بها بطريقة آمنة.");
       } catch (error) {
         showToast(error.message, true);
-        button.disabled = false;
+      } finally {
+        endFormLoading(form, button);
       }
     }
 
@@ -1356,7 +1455,7 @@
         return;
       }
       const button = document.getElementById("changePasswordButton");
-      button.disabled = true;
+      if (!beginFormLoading(form, button, "جارٍ تغيير كلمة المرور...")) return;
       try {
         await api("/profile/password", {
           method: "POST",
@@ -1371,12 +1470,55 @@
       } catch (error) {
         showToast(error.message, true);
       } finally {
-        button.disabled = false;
+        endFormLoading(form, button);
       }
     }
 
     const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"></use></svg>`;
     let toastTimer;
+    const loadingButtons = new WeakMap();
+
+    function startButtonLoading(button, message, compact = false) {
+      if (!button || button.disabled || loadingButtons.has(button)) return false;
+      loadingButtons.set(button, {
+        html: button.innerHTML,
+        disabled: button.disabled,
+        title: button.getAttribute("title"),
+        ariaLabel: button.getAttribute("aria-label")
+      });
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.title = translateText(message);
+      button.setAttribute("aria-label", translateText(message));
+      button.innerHTML = compact
+        ? `<span class="button-spinner" aria-hidden="true"></span>`
+        : `<span class="button-spinner" aria-hidden="true"></span><span>${translateText(message)}</span>`;
+      return true;
+    }
+
+    function stopButtonLoading(button) {
+      const previous = button && loadingButtons.get(button);
+      if (!previous) return;
+      button.innerHTML = previous.html;
+      button.disabled = previous.disabled;
+      button.removeAttribute("aria-busy");
+      if (previous.title === null) button.removeAttribute("title");
+      else button.setAttribute("title", previous.title);
+      if (previous.ariaLabel === null) button.removeAttribute("aria-label");
+      else button.setAttribute("aria-label", previous.ariaLabel);
+      loadingButtons.delete(button);
+    }
+
+    function beginFormLoading(form, button, message) {
+      if (form.dataset.submitting === "true" || !startButtonLoading(button, message)) return false;
+      form.dataset.submitting = "true";
+      return true;
+    }
+
+    function endFormLoading(form, button) {
+      delete form.dataset.submitting;
+      stopButtonLoading(button);
+    }
 
     function escapeHtml(value = "") {
       return String(value).replace(/[&<>"']/g, character => ({
@@ -1473,6 +1615,18 @@
       try { localStorage.setItem("school-language", nextLanguage); }
       catch (_) { showToast("تعذر حفظ إعداد اللغة على هذا الجهاز.", true); }
       window.location.reload();
+    }
+
+    function hideSplash() {
+      const splash = document.getElementById("appSplash");
+      if (!splash || splash.hidden || splashDismissScheduled) return;
+      splashDismissScheduled = true;
+      const minimumDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 450 : 1450;
+      const remainingDuration = Math.max(0, minimumDuration - (performance.now() - appSplashStartedAt));
+      setTimeout(() => {
+        splash.classList.add("is-leaving");
+        setTimeout(() => { splash.hidden = true; }, 300);
+      }, remainingDuration);
     }
 
     function updateDate() {
@@ -1708,29 +1862,41 @@
       renderStudentList("overviewStudents", state.students.slice(0, 5), true);
     }
 
+    let dataLoadPromise = null;
     async function loadData() {
+      if (dataLoadPromise) return dataLoadPromise;
+      const reloadButtons = [...document.querySelectorAll('[data-action="reload"]')];
+      reloadButtons.forEach(button => startButtonLoading(button, "جارٍ تحديث البيانات..."));
       const alert = document.getElementById("dataAlert");
       alert.hidden = true;
-      document.getElementById("connectionStatus").textContent = "جاري تحديث البيانات";
+      document.getElementById("connectionStatus").textContent = translateText("جارٍ تحديث البيانات...");
+      dataLoadPromise = (async () => {
+        try {
+          const [studentsData, classesData, typesData] = await Promise.all([
+            api("/students/"),
+            api("/classes"),
+            api("/violation-types")
+          ]);
+          state.students = studentsData.students || [];
+          state.classes = classesData.classes || [];
+          state.violationTypes = typesData.violation_types || [];
+          renderStats();
+          renderClasses();
+          renderDirectory();
+          document.getElementById("connectionStatus").textContent = translateText("البيانات محدثة");
+          translateDocument();
+        } catch (error) {
+          document.getElementById("connectionStatus").textContent = translateText("تعذر تحديث البيانات");
+          document.getElementById("dataAlertText").textContent = error.message;
+          alert.hidden = false;
+          translateDocument(alert);
+        }
+      })();
       try {
-        const [studentsData, classesData, typesData] = await Promise.all([
-          api("/students/"),
-          api("/classes"),
-          api("/violation-types")
-        ]);
-        state.students = studentsData.students || [];
-        state.classes = classesData.classes || [];
-        state.violationTypes = typesData.violation_types || [];
-        renderStats();
-        renderClasses();
-        renderDirectory();
-        document.getElementById("connectionStatus").textContent = "البيانات محدثة";
-        translateDocument();
-      } catch (error) {
-        document.getElementById("connectionStatus").textContent = "تعذّر تحديث البيانات";
-        document.getElementById("dataAlertText").textContent = error.message;
-        alert.hidden = false;
-        translateDocument(alert);
+        await dataLoadPromise;
+      } finally {
+        reloadButtons.forEach(stopButtonLoading);
+        dataLoadPromise = null;
       }
     }
 
@@ -1791,7 +1957,7 @@
         image_url: String(formData.get("image_url") || "").trim() || null
       };
       const button = document.getElementById("saveStudentButton");
-      button.disabled = true;
+      if (!beginFormLoading(form, button, "جارٍ حفظ البيانات...")) return;
       try {
         await api(studentId ? `/students/${studentId}` : "/students/", {
           method: studentId ? "PUT" : "POST",
@@ -1806,13 +1972,15 @@
         }
       } catch (error) {
         showToast(error.message, true);
-        button.disabled = false;
+      } finally {
+        endFormLoading(form, button);
       }
     }
 
-    async function removeStudent(studentId) {
+    async function removeStudent(studentId, button) {
       const student = state.students.find(item => Number(item.student_id) === Number(studentId));
       if (!student || !window.confirm(`هل تريد حذف الطالب ${student.name}؟ سيُحذف سجل مخالفاته أيضًا.`)) return;
+      if (!startButtonLoading(button, "جارٍ حذف الطالب...")) return;
       try {
         await api(`/students/${studentId}`, { method: "DELETE" });
         showToast("تم حذف الطالب وسجل مخالفاته.");
@@ -1822,11 +1990,15 @@
         }
       } catch (error) {
         showToast(error.message, true);
+      } finally {
+        stopButtonLoading(button);
       }
     }
 
     async function loadAccounts() {
       if (state.user?.role !== "admin") return;
+      const button = document.querySelector('[data-nav="accounts"]');
+      if (!startButtonLoading(button, "جارٍ تحميل الحسابات...", true)) return;
       const target = document.getElementById("accountList");
       target.innerHTML = `<div class="loading-state">جارٍ تحميل الحسابات...</div>`;
       try {
@@ -1844,6 +2016,9 @@
         translateDocument(target);
       } catch (error) {
         target.innerHTML = `<div class="empty-state">${escapeHtml(error.message)}</div>`;
+        translateDocument(target);
+      } finally {
+        stopButtonLoading(button);
       }
     }
 
@@ -1868,7 +2043,7 @@
       const form = event.target;
       const formData = new FormData(form);
       const button = document.getElementById("saveAccountButton");
-      button.disabled = true;
+      if (!beginFormLoading(form, button, "جارٍ إنشاء الحساب...")) return;
       try {
         await api("/accounts/", {
           method: "POST",
@@ -1884,18 +2059,22 @@
         await loadAccounts();
       } catch (error) {
         showToast(error.message, true);
-        button.disabled = false;
+      } finally {
+        endFormLoading(form, button);
       }
     }
 
-    async function removeAccount(email) {
+    async function removeAccount(email, button) {
       if (!window.confirm(`هل تريد حذف حساب ${email}؟`)) return;
+      if (!startButtonLoading(button, "جارٍ حذف الحساب...")) return;
       try {
         await api(`/accounts/${encodeURIComponent(email)}`, { method: "DELETE" });
         showToast("تم حذف الحساب.");
         await loadAccounts();
       } catch (error) {
         showToast(error.message, true);
+      } finally {
+        stopButtonLoading(button);
       }
     }
 
@@ -1913,7 +2092,9 @@
       if (!studentId && classId) params.set("class_id", classId);
       if (studentId) params.set("student_id", String(studentId));
       const button = options.button || document.getElementById("exportReportButton");
-      button.disabled = true;
+      const form = event && event.currentTarget;
+      if (form?.dataset.submitting === "true" || !startButtonLoading(button, "جارٍ تجهيز التقرير...")) return;
+      if (form) form.dataset.submitting = "true";
       try {
         const response = await fetch(`/reports/violations.xlsx?${params}`, { credentials: "same-origin" });
         if (!response.ok) {
@@ -1930,7 +2111,8 @@
       } catch (error) {
         showToast(error.message, true);
       } finally {
-        button.disabled = false;
+        if (form) delete form.dataset.submitting;
+        stopButtonLoading(button);
       }
     }
 
@@ -2040,12 +2222,13 @@
       document.getElementById("profileNoMatches").hidden = visible !== 0;
     }
 
-    async function openStudentDetails(studentId, pushHistory = true) {
+    async function openStudentDetails(studentId, pushHistory = true, button = null) {
       const numericId = Number(studentId);
       if (!Number.isInteger(numericId) || numericId < 1) {
         showToast("رابط ملف الطالب غير صالح.", true);
         return;
       }
+      if (button && !startButtonLoading(button, "جارٍ فتح ملف الطالب...")) return;
       setView("student-profile");
       window.scrollTo({ top: 0, behavior: "smooth" });
       document.getElementById("studentProfileContent").innerHTML =
@@ -2061,6 +2244,8 @@
         if (pushHistory) history.replaceState({ view: "students" }, "", window.location.pathname + window.location.search);
         setView("students");
         showToast(error.message, true);
+      } finally {
+        stopButtonLoading(button);
       }
     }
 
@@ -2118,8 +2303,7 @@
         penalty: formData.get("penalty") || null,
         violation_description: formData.get("violation_description") || null
       };
-      button.disabled = true;
-      button.textContent = "جارٍ الحفظ...";
+      if (!beginFormLoading(form, button, "جارٍ تسجيل المخالفة...")) return;
       try {
         const result = await api(`/students/${studentId}/violations`, {
           method: "POST",
@@ -2134,8 +2318,8 @@
         }
       } catch (error) {
         showToast(error.message, true);
-        button.disabled = false;
-        button.innerHTML = `${icon("check")}حفظ المخالفة`;
+      } finally {
+        endFormLoading(form, button);
       }
     }
 
@@ -2146,8 +2330,7 @@
       const errorElement = document.getElementById("loginError");
       errorElement.textContent = "";
       errorElement.classList.remove("success");
-      button.disabled = true;
-      button.textContent = "جارٍ التحقق...";
+      if (!beginFormLoading(form, button, "جارٍ التحقق...")) return;
       const formData = new FormData(form);
       try {
         const result = await api("/login", {
@@ -2162,16 +2345,18 @@
       } catch (error) {
         errorElement.textContent = translateText(error.message);
       } finally {
-        button.disabled = false;
-        button.innerHTML = `دخول إلى النظام ${icon("chevron")}`;
+        endFormLoading(form, button);
       }
     }
 
-    async function logout() {
+    async function logout(button) {
+      if (!startButtonLoading(button, "جارٍ تسجيل الخروج...", true)) return;
       try {
         await api("/logout", { method: "POST" });
       } catch (error) {
         showToast(error.message, true);
+      } finally {
+        stopButtonLoading(button);
       }
       showLogin();
     }
@@ -2207,7 +2392,7 @@
           loadData();
           break;
         case "logout":
-          logout();
+          logout(action);
           break;
         case "new-violation":
           openViolationForm();
@@ -2219,13 +2404,13 @@
           openStudentForm(action.dataset.id);
           break;
         case "delete-student":
-          removeStudent(action.dataset.id);
+          removeStudent(action.dataset.id, action);
           break;
         case "new-account":
           openAccountForm();
           break;
         case "delete-account":
-          removeAccount(action.dataset.email);
+          removeAccount(action.dataset.email, action);
           break;
         case "reset-account-password":
           openAccountPasswordForm(action.dataset.email);
@@ -2236,13 +2421,15 @@
           break;
         case "delete-violation":
           if (window.confirm("هل تريد حذف هذه المخالفة نهائيًا؟")) {
+            if (!startButtonLoading(action, "جارٍ حذف المخالفة...")) break;
             api(`/students/${action.dataset.studentId}/violations/${action.dataset.id}`, { method: "DELETE" })
               .then(async () => {
                 showToast("تم حذف المخالفة.");
                 await loadData();
                 await openStudentDetails(action.dataset.studentId);
               })
-              .catch(error => showToast(error.message, true));
+              .catch(error => showToast(error.message, true))
+              .finally(() => stopButtonLoading(action));
           }
           break;
         case "add-violation":
@@ -2259,7 +2446,7 @@
           break;
         }
         case "details":
-          openStudentDetails(action.dataset.id);
+          openStudentDetails(action.dataset.id, true, action);
           break;
         case "back-to-students":
           backToStudents();
@@ -2393,7 +2580,7 @@
     }).catch(error => {
       showLogin();
       document.getElementById("loginError").textContent = translateText(`تعذر الاتصال بالخادم: ${error.message}`);
-    });
+    }).finally(hideSplash);
   </script>
 </body>
 </html>
