@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c81924">
+  <title>شؤون الطلاب | السويدي الدولية للتكنولوجيا التطبيقية</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f4f6;
+      --surface: #fff;
+      --surface-soft: #f8f8fa;
+      --text: #202431;
+      --muted: #777e8d;
+      --line: #e6e8ed;
+      --red: #ad1930;
+      --red-dark: #8d1025;
+      --red-soft: #faebee;
+      --green: #16835d;
+      --green-soft: #e9f7f1;
+      --amber: #a56a11;
+      --amber-soft: #fff5df;
+      --level-one: #c79218;
+      --level-two: #df7139;
+      --level-three: #c81924;
+      --level-four: #75202d;
+      --shadow: 0 18px 48px rgba(25, 30, 43, .08);
+      --sidebar: #1d2230;
+      --radius: 20px;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #12151b;
+      --surface: #1b2029;
+      --surface-soft: #232934;
+      --text: #f1f3f7;
+      --muted: #a0a8b7;
+      --line: #303744;
+      --red: #ed5968;
+      --red-dark: #d84353;
+      --red-soft: #3a252c;
+      --green: #62c79d;
+      --green-soft: #1d342c;
+      --amber: #e8b45b;
+      --amber-soft: #392f1d;
+      --level-one: #e8b847;
+      --level-two: #f08a55;
+      --level-three: #ef5964;
+      --level-four: #c97180;
+      --shadow: 0 18px 48px rgba(0, 0, 0, .24);
+      --sidebar: #171b24;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      transition: background .2s ease, color .2s ease;
+      background-image: radial-gradient(ellipse at 92% 0, color-mix(in srgb, var(--red) 4%, transparent), transparent 34rem);
+    }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--red) 32%, transparent);
+      outline-offset: 2px;
+    }
+    [hidden] { display: none !important; }
+    .icon { width: 20px; height: 20px; display: inline-block; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .logo-mark {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 7px 18px rgba(146, 10, 22, .16);
+    }
+    .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-title { margin: 0; font-size: 14px; line-height: 1.65; font-weight: 800; }
+    .brand-subtitle { margin: 1px 0 0; color: var(--muted); font-size: 11px; }
+
+    .auth-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background:
+        radial-gradient(ellipse at 10% 12%, rgba(200, 25, 36, .08), transparent 34%),
+        var(--page);
+    }
+    .auth-card {
+      width: min(100%, 990px);
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .auth-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(32px, 6vw, 68px);
+    }
+    .auth-form-panel { position: relative; }
+    .auth-language {
+      position: absolute;
+      top: 20px;
+      inset-inline-end: 20px;
+      min-width: 46px;
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .auth-form-panel .brand-lockup { margin-bottom: 48px; }
+    .auth-heading { margin: 0 0 8px; font-size: clamp(25px, 3vw, 34px); line-height: 1.4; font-weight: 800; }
+    .auth-copy { margin: 0 0 30px; color: var(--muted); line-height: 1.9; }
+    .auth-art {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      color: #fff;
+      background: linear-gradient(145deg, #d52b35 0%, #b20e1b 65%, #860b16 100%);
+    }
+    .auth-art::before, .auth-art::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 50%;
+    }
+    .auth-art::before { width: 430px; height: 430px; top: -190px; left: -175px; }
+    .auth-art::after { width: 310px; height: 310px; bottom: -180px; right: -85px; }
+    .auth-art .brand-lockup { margin-bottom: auto; }
+    .auth-art .brand-subtitle { color: rgba(255,255,255,.75); }
+    .auth-art-content { max-width: 390px; padding: 60px 0; }
+    .auth-art-content h2 { margin: 0 0 16px; font-size: clamp(28px, 4vw, 42px); line-height: 1.45; }
+    .auth-art-content p { margin: 0; color: rgba(255,255,255,.82); line-height: 2; }
+    .auth-points { display: grid; gap: 14px; margin-top: 30px; color: rgba(255,255,255,.92); }
+    .auth-point { display: flex; align-items: center; gap: 11px; }
+    .auth-point .icon { width: 19px; height: 19px; }
+    .auth-foot { margin-top: auto; color: rgba(255,255,255,.68); font-size: 11px; }
+
+    .field { display: grid; gap: 7px; margin-bottom: 17px; }
+    .field label { color: var(--text); font-size: 12px; font-weight: 700; }
+    .field-control {
+      width: 100%;
+      min-height: 47px;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-soft);
+      color: var(--text);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field-control::placeholder { color: #a3a6ae; }
+    .field-control:focus { border-color: var(--red); outline: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 11%, transparent); }
+    textarea.field-control { min-height: 95px; resize: vertical; }
+    .password-wrap { position: relative; }
+    .password-wrap .field-control { padding-left: 48px; }
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      left: 8px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      transform: translateY(-50%);
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .form-error { min-height: 21px; margin: -4px 0 10px; color: var(--red); font-size: 12px; }
+    .form-error.success { color: var(--green); }
+
+    .btn {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease, opacity .16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { cursor: wait; opacity: .65; transform: none; }
+    .btn-primary { background: var(--red); color: #fff; box-shadow: 0 7px 15px rgba(200,25,36,.17); }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-secondary { border-color: var(--line); background: var(--surface); color: var(--text); }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-soft { background: var(--red-soft); color: var(--red); }
+    .btn-wide { width: 100%; min-height: 49px; }
+    .btn-small { min-height: 34px; padding: 6px 10px; border-radius: 9px; font-size: 11px; }
+    .text-button { padding: 5px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+
+    .app-shell { min-height: 100vh; display: flex; }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 258px;
+      height: 100vh;
+      flex: 0 0 258px;
+      display: flex;
+      flex-direction: column;
+      padding: 25px 17px 18px;
+      border-inline-start: 1px solid rgba(255,255,255,.07);
+      background: var(--sidebar);
+      color: #f5f6fa;
+    }
+    .sidebar-brand { padding: 0 7px 31px; }
+    .sidebar-nav { display: grid; gap: 6px; }
+    .nav-label { margin: 0 10px 8px; color: rgba(245,246,250,.48); font-size: 10px; font-weight: 700; }
+    .nav-item {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      color: rgba(245,246,250,.7);
+      text-align: start;
+      cursor: pointer;
+    }
+    .nav-item .icon { width: 19px; height: 19px; }
+    .nav-item:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .nav-item.active { background: rgba(255,255,255,.11); color: #fff; font-weight: 800; }
+    .nav-item.active .icon { color: #ff7c89; }
+    .sidebar-spacer { flex: 1; }
+    .sidebar-note { padding: 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.055); }
+    .sidebar-note strong { display: block; margin-bottom: 4px; font-size: 12px; }
+    .sidebar-note span { color: rgba(245,246,250,.65); font-size: 10px; line-height: 1.8; }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+      padding: 12px 4px 2px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+    .avatar {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 50%;
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 800;
+    }
+    .student-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--surface-soft); }
+    .profile-copy { min-width: 0; flex: 1; }
+    .profile-copy strong, .profile-copy span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-copy strong { font-size: 11px; }
+    .profile-copy span { margin-top: 2px; color: rgba(245,246,250,.6); font-size: 10px; }
+    .main-area { min-width: 0; flex: 1; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px clamp(18px, 3.5vw, 48px);
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(14px);
+    }
+    .topbar-title { min-width: 0; }
+    .topbar-title h1 { margin: 0; font-size: 18px; font-weight: 800; }
+    .topbar-title p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .topbar-actions { display: flex; align-items: center; gap: 9px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .icon-button:hover { color: var(--red); background: var(--surface-soft); }
+    .menu-button { display: none; }
+    .content { width: min(100%, 1480px); margin: 0 auto; padding: 27px clamp(18px, 3.5vw, 48px) 48px; }
+    .welcome-banner {
+      position: relative;
+      min-height: 184px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      overflow: hidden;
+      padding: 28px clamp(22px, 4vw, 42px);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 82% 18%, rgba(255,255,255,.13), transparent 22rem),
+        linear-gradient(118deg, #252432 0%, #671d31 47%, #b51d35 100%);
+      color: #fff;
+      box-shadow: 0 18px 34px rgba(93, 18, 39, .2);
+    }
+    .welcome-banner::after {
+      position: absolute;
+      top: -95px;
+      left: 14%;
+      width: 270px;
+      height: 270px;
+      content: "";
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 50%;
+      box-shadow: 0 0 0 27px rgba(255,255,255,.035), 0 0 0 55px rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+    .welcome-banner::before {
+      position: absolute;
+      right: -80px;
+      bottom: -180px;
+      width: 360px;
+      height: 360px;
+      content: "";
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(255,255,255,.035), 0 0 0 52px rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+    .welcome-copy { position: relative; z-index: 1; max-width: 570px; }
+    .welcome-eyebrow { margin-bottom: 8px; color: rgba(255,255,255,.78); font-size: 11px; }
+    .welcome-copy h2 { margin: 0 0 8px; font-size: clamp(20px, 2.4vw, 28px); }
+    .welcome-copy p { margin: 0; color: rgba(255,255,255,.82); font-size: 12px; line-height: 1.9; }
+    .welcome-date { position: relative; z-index: 1; min-width: 125px; text-align: left; }
+    .welcome-date strong { display: block; font-size: 22px; }
+    .welcome-date span { color: rgba(255,255,255,.78); font-size: 11px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 28px 0 14px;
+    }
+    .section-heading h2 { margin: 0; font-size: 16px; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .stat-card {
+      min-height: 128px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      box-shadow: 0 7px 20px rgba(27,31,42,.035);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .stat-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--red) 20%, var(--line)); box-shadow: var(--shadow); }
+    .stat-icon {
+      width: 45px;
+      height: 45px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .stat-icon .icon { width: 21px; height: 21px; }
+    .stat-copy span { display: block; color: var(--muted); font-size: 11px; }
+    .stat-copy strong { display: block; margin-top: 5px; font-size: 24px; line-height: 1.2; }
+    .stat-copy small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+    .class-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .class-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      text-align: right;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .class-card:hover { transform: translateY(-2px); border-color: var(--red); }
+    .class-card .stat-icon { width: 40px; height: 40px; }
+    .class-card-copy { min-width: 0; flex: 1; }
+    .class-card-copy strong, .class-card-copy span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .class-card-copy strong { font-size: 12px; }
+    .class-card-copy span { margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 13px;
+    }
+    .search-control { position: relative; width: min(100%, 350px); }
+    .search-control .icon { position: absolute; top: 50%; inset-inline-start: 12px; width: 17px; height: 17px; transform: translateY(-50%); color: var(--muted); }
+    .search-control input { padding-inline-start: 39px; }
+    .toolbar-actions { display: flex; align-items: center; gap: 9px; }
+    .filter-select { width: auto; min-width: 145px; min-height: 40px; padding-block: 6px; font-size: 11px; }
+    .table-wrap {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+    .student-table { width: 100%; border-collapse: collapse; text-align: start; }
+    .student-table th { padding: 13px 15px; background: var(--surface-soft); color: var(--muted); font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .student-table td { padding: 13px 15px; border-top: 1px solid var(--line); font-size: 11px; vertical-align: middle; }
+    .student-table tbody tr:hover { background: color-mix(in srgb, var(--surface-soft) 65%, transparent); }
+    .student-cell { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+    .student-cell .avatar { width: 35px; height: 35px; font-size: 11px; }
+    .student-cell strong, .student-cell small { display: block; }
+    .student-cell strong { font-size: 11px; }
+    .student-cell small { margin-top: 2px; color: var(--muted); font-size: 9px; }
+    .class-badge { display: inline-flex; padding: 5px 9px; border-radius: 8px; background: var(--surface-soft); color: var(--text); font-size: 10px; white-space: nowrap; }
+    .level-counts { display: flex; gap: 5px; }
+    .level-pill { min-width: 27px; padding: 4px 6px; border-radius: 7px; background: var(--surface-soft); color: var(--muted); text-align: center; font-size: 10px; }
+    .level-pill.high { background: var(--red-soft); color: var(--red); }
+    .row-actions { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .row-actions .btn .icon { width: 15px; height: 15px; }
+    .mobile-students { display: none; }
+    .mobile-students.compact-preview { display: grid; }
+    .empty-state, .loading-state {
+      padding: 38px 20px;
+      border: 1px dashed var(--line);
+      border-radius: 13px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.9;
+    }
+    .data-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0 0 16px;
+      padding: 13px 15px;
+      border: 1px solid color-mix(in srgb, var(--red) 20%, var(--line));
+      border-radius: 12px;
+      background: var(--red-soft);
+      color: var(--red);
+      line-height: 1.8;
+    }
+    .data-alert .icon { width: 18px; height: 18px; margin-top: 2px; }
+    .class-catalog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .catalog-card { padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .catalog-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .catalog-card h3 { margin: 0; font-size: 15px; }
+    .catalog-card p { margin: 10px 0 16px; color: var(--muted); font-size: 11px; }
+    .catalog-card .btn { width: 100%; }
+    .status-line { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 10px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .insight-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); gap: 14px; margin-top: 14px; }
+    .insight-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 5px 16px rgba(27,31,42,.025); }
+    .insight-card h3 { margin: 0; font-size: 14px; }
+    .insight-card p { margin: 4px 0 16px; color: var(--muted); font-size: 10px; }
+    .chart-wrap { position: relative; width: 100%; height: 220px; }
+    .chart-legend { display: grid; gap: 8px; align-content: center; }
+    .chart-legend-row { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; }
+    .chart-swatch { width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; }
+    .chart-legend-row strong { margin-inline-start: auto; color: var(--text); font-size: 12px; }
+    .profile-hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(20px, 4vw, 36px);
+      border-radius: 22px;
+      background: linear-gradient(125deg, #8e0b18 0%, #ba1223 52%, #e34850 100%);
+      color: #fff;
+      box-shadow: 0 12px 25px rgba(174, 18, 30, .16);
+    }
+    .profile-hero::after { position: absolute; left: -70px; bottom: -180px; width: 310px; height: 310px; content: ""; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; box-shadow: 0 0 0 24px rgba(255,255,255,.035), 0 0 0 50px rgba(255,255,255,.025); pointer-events: none; }
+    .profile-hero > * { position: relative; z-index: 1; }
+    .profile-back { min-height: 36px; margin-bottom: 18px; padding: 6px 10px; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
+    .profile-back .icon { transform: rotate(180deg); }
+    .profile-main { display: flex; align-items: center; gap: 16px; }
+    .profile-main .avatar { width: 76px; height: 76px; border: 3px solid rgba(255,255,255,.82); background: rgba(255,255,255,.16); color: #fff; font-size: 22px; }
+    .profile-main h2 { margin: 0; font-size: clamp(20px, 3vw, 28px); }
+    .profile-main p { margin: 5px 0 0; color: rgba(255,255,255,.8); font-size: 11px; }
+    .profile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .profile-actions .btn-secondary { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; }
+    .profile-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+    .profile-stat { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .profile-stat span { display: block; color: var(--muted); font-size: 10px; }
+    .profile-stat strong { display: block; margin-top: 4px; font-size: 22px; }
+    .level-indicator { display: inline-flex; align-items: center; gap: 6px; }
+    .level-indicator::before { width: 8px; height: 8px; content: ""; border-radius: 50%; background: var(--level-color, var(--muted)); }
+    .profile-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 210px) auto; align-items: center; gap: 10px; margin: 14px 0; }
+    .profile-tools .search-control { width: 100%; }
+    .profile-results { color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .profile-history { display: grid; gap: 14px; margin-inline-start: 9px; padding-inline-start: 22px; border-inline-start: 2px solid var(--line); }
+    .profile-history .violation-entry { position: relative; padding: 17px 19px; border-radius: 15px; }
+    .profile-history .violation-entry::before { position: absolute; inset-inline-start: -30px; top: 22px; width: 14px; height: 14px; content: ""; border: 3px solid var(--page); border-radius: 50%; background: var(--incident-color, var(--red)); box-shadow: 0 0 0 2px var(--line); }
+    .violation-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .violation-id { color: var(--muted); font-size: 10px; font-weight: 700; }
+    .violation-level-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--incident-color, var(--red)) 11%, var(--surface)); color: var(--incident-color, var(--red)); font-size: 10px; font-weight: 800; }
+    .violation-level-badge::before { width: 6px; height: 6px; content: ""; border-radius: 50%; background: currentColor; }
+    .violation-entry-head time { margin-inline-start: auto; }
+    .violation-title { display: block; margin-top: 11px; color: var(--text); font-size: 14px !important; }
+    .violation-entry .violation-description { margin: 7px 0 11px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .violation-details { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .violation-details span { color: var(--muted); font-size: 10px; }
+    .violation-details strong { color: var(--text); font-weight: 700; }
+    .student-code { display: inline-flex; align-items: center; gap: 6px; margin-top: 7px; padding: 4px 9px; border: 1px solid rgba(255,255,255,.25); border-radius: 7px; background: rgba(255,255,255,.1); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .02em; }
+    .profile-section-head .class-badge { flex: 0 0 auto; }
+    .profile-section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 24px 0 12px; }
+    .profile-section-head h3 { margin: 0; font-size: 16px; }
+    .profile-section-head p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .student-card { cursor: pointer; }
+    .student-card:focus-visible { outline: 3px solid color-mix(in srgb, var(--red) 32%, transparent); outline-offset: 3px; }
+    .student-open-button { padding: 0; border: 0; background: transparent; color: var(--text); font-weight: 800; text-align: right; cursor: pointer; }
+    .student-open-button:hover { color: var(--red); }
+    .violation-entry { transition: border-color .16s ease, transform .16s ease; }
+    .violation-entry:hover { border-color: color-mix(in srgb, var(--red) 22%, var(--line)); transform: translateY(-1px); }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      place-items: center;
+      padding: 16px;
+      background: rgba(15, 16, 20, .58);
+      backdrop-filter: blur(4px);
+    }
+    .backdrop.open { display: grid; }
+    .dialog {
+      width: min(100%, 620px);
+      max-height: min(88vh, 820px);
+      overflow: auto;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 25px 80px rgba(0,0,0,.25);
+      animation: dialog-in .18s ease-out;
+    }
+    @keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: none; } }
+    @keyframes page-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes sidebar-enter { from { opacity: .45; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .auth-card { animation: page-enter .48s cubic-bezier(.2,.7,.25,1) both; }
+      .app-entering .sidebar { animation: sidebar-enter .42s ease-out both; }
+      .app-entering .topbar { animation: page-enter .4s ease-out both; }
+      .app-entering .content { animation: page-enter .48s .05s ease-out both; }
+      .view-enter { animation: page-enter .34s cubic-bezier(.2,.7,.25,1) both; }
+    }
+    .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 15px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { margin: 0; font-size: 17px; }
+    .dialog-head p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .dialog-close { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--muted); cursor: pointer; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 13px; }
+    .form-grid > .full { grid-column: 1 / -1; }
+    .form-help { margin: -9px 0 15px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .dialog-actions { display: flex; justify-content: flex-start; gap: 9px; padding-top: 7px; }
+    .violation-list { display: grid; gap: 10px; }
+    .violation-entry { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
+    .violation-entry-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .violation-entry-head strong { font-size: 12px; }
+    .violation-entry-head time { color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .violation-entry p { margin: 8px 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .violation-entry small { color: var(--red); font-size: 10px; }
+    .toast {
+      position: fixed;
+      z-index: 80;
+      right: 22px;
+      bottom: 20px;
+      max-width: min(440px, calc(100vw - 44px));
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: .2s ease;
+    }
+    .toast.show { opacity: 1; transform: none; }
+    .toast.error { border-color: color-mix(in srgb, var(--red) 32%, var(--line)); color: var(--red); }
+    .mobile-overlay { display: none; }
+    .bottom-nav { display: none; }
+    .account-list { display: grid; gap: 10px; }
+    .account-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+    .account-row strong, .account-row small { display: block; }
+    .account-row strong { font-size: 12px; }
+    .account-row small { margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .report-card { padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .report-card .form-grid { align-items: end; }
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .settings-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .settings-card h3 { margin: 0; font-size: 15px; }
+    .settings-card > p { margin: 5px 0 17px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .settings-card .field:last-child { margin-bottom: 0; }
+    .settings-wide { grid-column: 1 / -1; }
+    .chart-bars { display: grid; gap: 17px; align-content: center; min-height: 220px; }
+    .chart-bar-row { display: grid; grid-template-columns: minmax(75px, auto) 1fr 38px; align-items: center; gap: 10px; font-size: 11px; }
+    .chart-bar-track { height: 9px; overflow: hidden; border-radius: 99px; background: var(--surface-soft); }
+    .chart-bar-fill { display: block; height: 100%; border-radius: inherit; background: var(--bar-color); }
+    .chart-bar-value { text-align: end; font-weight: 700; }
+    .quick-actions { display: grid; gap: 9px; margin-top: 20px; }
+    .quick-actions .btn { justify-content: flex-start; }
+    .quick-actions .icon { width: 18px; height: 18px; }
+    .load-more-wrap { display: flex; justify-content: center; padding: 14px 0; }
+    .remember-note { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .btn-load-more { min-width: 180px; }
+    .student-row-button { width: 100%; text-align: start; }
+    .account-row-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    @media (max-width: 800px) {
+      .bottom-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .settings-grid { grid-template-columns: 1fr; }
+      .settings-wide { grid-column: auto; }
+    }
+    [dir="ltr"] .search-control .icon { inset-inline-start: 12px; }
+    [dir="ltr"] .search-control input { padding-inline-start: 39px; }
+    [dir="ltr"] .profile-back .icon { transform: none; }
+    [dir="ltr"] .welcome-date { text-align: end; }
+    .language-button { font-weight: 800; font-size: 12px; }
+    .mobile-student-card, .student-table tbody tr, .catalog-card, .account-row, .settings-card {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 96px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .welcome-banner::before, .welcome-banner::after { animation: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    @media (max-width: 1120px) {
+      .sidebar { width: 225px; flex-basis: 225px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .class-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .student-table th, .student-table td { padding-inline: 10px; }
+      .insight-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 800px) {
+      .sidebar { position: fixed; inset-inline-end: 0; top: 0; z-index: 61; width: 278px; max-width: 84vw; height: 100dvh; transform: translateX(105%); transition: transform .22s ease; box-shadow: var(--shadow); }
+      [dir="rtl"] .sidebar { transform: translateX(-105%); }
+      .sidebar-open .sidebar { transform: translateX(0); }
+      .mobile-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(10,11,13,.48); }
+      .sidebar-open .mobile-overlay { display: block; }
+      .menu-button { display: inline-grid; }
+      .topbar { min-height: 70px; padding-inline: 16px; }
+      .topbar-title { flex: 1; }
+      .content { padding: 20px 16px 96px; }
+      .student-table th:nth-child(3), .student-table td:nth-child(3) { display: none; }
+      .bottom-nav {
+        position: fixed;
+        inset-inline-end: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        inset-inline-start: 12px;
+        z-index: 40;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        max-width: 520px;
+        margin-inline: auto;
+        padding: 8px;
+        border-top: 1px solid var(--line);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--surface);
+        box-shadow: 0 12px 34px rgba(35, 18, 19, .18);
+      }
+      .bottom-nav .nav-item { min-height: 48px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 4px; font-size: 9px; }
+      .bottom-nav .nav-item .icon { width: 18px; height: 18px; }
+      .content { padding-bottom: 90px; }
+    }
+    @media (max-width: 600px) {
+      .auth-screen { padding: 12px; }
+      .auth-card { min-height: 0; grid-template-columns: 1fr; border-radius: 19px; }
+      .auth-art { min-height: 200px; order: -1; padding: 22px 24px; }
+      .auth-art .brand-lockup { margin: 0; }
+      .auth-art-content { padding: 20px 0 10px; }
+      .auth-art-content h2 { margin-bottom: 5px; font-size: 22px; }
+      .auth-art-content p, .auth-points, .auth-foot { display: none; }
+      .auth-form-panel { padding: 25px 23px 29px; }
+      .auth-form-panel .brand-lockup { display: none; }
+      .auth-heading { font-size: 25px; }
+      .auth-copy { margin-bottom: 22px; font-size: 12px; }
+      .topbar-title h1 { font-size: 15px; }
+      .topbar-title p { font-size: 10px; }
+      .topbar-actions { gap: 6px; }
+      .topbar-actions .btn-primary { width: 42px; min-width: 42px; padding: 0; font-size: 0; }
+      .topbar-actions .btn-primary .icon { width: 20px; height: 20px; }
+      .welcome-banner { min-height: 150px; align-items: flex-start; padding: 21px; }
+      .welcome-date { min-width: auto; }
+      .welcome-date strong { font-size: 16px; }
+      .welcome-date span { font-size: 9px; }
+      .welcome-copy h2 { font-size: 19px; }
+      .welcome-copy p { font-size: 10px; }
+      .welcome-banner::after { left: -40px; }
+      .welcome-banner::before { right: -190px; }
+      .stats-grid { gap: 9px; }
+      .stat-card { min-height: 103px; gap: 9px; padding: 12px 10px; }
+      .stat-icon { width: 36px; height: 36px; border-radius: 10px; }
+      .stat-icon .icon { width: 18px; height: 18px; }
+      .stat-copy span { font-size: 9px; }
+      .stat-copy strong { font-size: 20px; }
+      .stat-copy small { font-size: 9px; }
+      .class-grid { gap: 8px; }
+      .class-card { gap: 8px; padding: 10px; }
+      .class-card .stat-icon { width: 34px; height: 34px; }
+      .class-card-copy strong { font-size: 10px; }
+      .class-card-copy span { font-size: 9px; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .search-control { width: 100%; }
+      .toolbar-actions { width: 100%; }
+      .filter-select { min-width: 0; flex: 1; }
+      .table-wrap { display: none; }
+      .mobile-students { display: grid; gap: 10px; }
+      .mobile-student-card { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+      .mobile-student-top { display: flex; align-items: center; gap: 10px; }
+      .mobile-student-top .student-cell { flex: 1; min-width: 0; }
+      .mobile-student-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; }
+      .mobile-student-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .mobile-student-actions .btn { flex: 1; }
+      .class-catalog { grid-template-columns: 1fr; }
+      .profile-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .profile-stat { padding: 12px; }
+      .profile-stat strong { font-size: 19px; }
+      .profile-main { align-items: flex-start; }
+      .profile-main .avatar { width: 62px; height: 62px; }
+      .profile-actions { width: 100%; }
+      .profile-actions .btn { flex: 1; }
+      .profile-tools { grid-template-columns: 1fr; }
+      .profile-results { justify-self: start; }
+      .profile-history { gap: 11px; margin-inline-start: 5px; padding-inline-start: 18px; }
+      .profile-history .violation-entry { padding: 14px; }
+      .profile-history .violation-entry::before { inset-inline-start: -24px; }
+      .violation-entry-head { flex-wrap: wrap; }
+      .violation-entry-head time { margin-inline-start: 0; }
+      .chart-wrap { height: 190px; }
+      .section-heading { align-items: flex-start; }
+      .section-heading h2 { font-size: 14px; }
+      .dialog { padding: 17px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid > .full { grid-column: auto; }
+      .dialog-actions .btn { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.6 2.77-.08-.02a1.7 1.7 0 0 0-1.8.38l-.06.05h-3.2l-.04-.07a1.7 1.7 0 0 0-1.57-.93 1.7 1.7 0 0 0-1.57.93l-.04.07h-3.2l-.06-.05a1.7 1.7 0 0 0-1.8-.38l-.08.02-1.6-2.77.06-.06A1.7 1.7 0 0 0 3.5 15l-.06-.04v-3.2l.07-.04a1.7 1.7 0 0 0 .93-1.57 1.7 1.7 0 0 0-.93-1.57l-.07-.04v-3.2l.05-.06a1.7 1.7 0 0 0 .38-1.8l-.02-.08 2.77-1.6.06.06a1.7 1.7 0 0 0 1.88.34l.04-.06h3.2l.04.07a1.7 1.7 0 0 0 1.57.93 1.7 1.7 0 0 0 1.57-.93l.04-.07h3.2l.06.05a1.7 1.7 0 0 0 1.8.38l.08-.02 1.6 2.77-.06.06A1.7 1.7 0 0 0 20.5 9l.06.04v3.2l-.07.04a1.7 1.7 0 0 0-.93 1.57 1.7 1.7 0 0 0 .93 1.57z"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  </svg>
+
+  <main id="loginScreen" class="auth-screen" hidden>
+    <div class="auth-card">
+      <section class="auth-panel auth-form-panel">
+        <div class="brand-lockup">
+          <div class="logo-mark" aria-hidden="true"><img src="/assets/logo.png" alt=""></div>
+          <div><p class="brand-title">السويدي الدولية للتكنولوجيا التطبيقية</p><p class="brand-subtitle">نظام شؤون الطلاب</p></div>
+        </div>
+        <button class="auth-language" type="button" aria-label="تغيير اللغة" title="تغيير اللغة" data-action="toggle-language"><span id="loginLanguageLabel">EN</span></button>
+        <h1 class="auth-heading">تسجيل الدخول</h1>
+        <p class="auth-copy">سجّل الدخول بحسابك للوصول إلى متابعة الطلاب والفصول وتسجيل المخالفات.</p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginEmail">البريد الإلكتروني</label>
+            <input id="loginEmail" class="field-control" name="email" type="email" autocomplete="username" placeholder="name@school.edu.eg" required>
+          </div>
+          <div class="field">
+            <label for="loginPassword">كلمة المرور</label>
+            <div class="password-wrap">
+              <input id="loginPassword" class="field-control" name="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required>
+              <button class="password-toggle" type="button" aria-label="إظهار كلمة المرور" data-action="toggle-password"><svg class="icon"><use href="#icon-eye"/></svg></button>
+            </div>
+          </div>
+          <p id="loginError" class="form-error" role="alert"></p>
+          <button id="loginButton" class="btn btn-primary btn-wide" type="submit">دخول إلى النظام <svg class="icon"><use href="#icon-chevron"/></svg></button>
+        </form>
+        <p class="remember-note">لا توجد مدة انتهاء محددة للجلسة على هذا المتصفح. قد يمسحها المتصفح عند إغلاقه أو حذف بيانات التصفح. لا تستخدم جهازًا مشتركًا، وسجّل الخروج بعد الانتهاء.</p>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:10px">للموظفين والمختصين المعتمدين فقط</p>
+      </section>
+      <section class="auth-panel auth-art">
+        <div class="brand-lockup">
+          <div class="logo-mark" aria-hidden="true"><img src="/assets/logo.png" alt=""></div>
+          <div><p class="brand-title">السويدي الدولية</p><p class="brand-subtitle">للتكنولوجيا التطبيقية</p></div>
+        </div>
+        <div class="auth-art-content">
+          <h2>متابعة أفضل،<br>ورعاية أقرب لكل طالب.</h2>
+          <p>منصة موحّدة تساعد الأخصائيين على تنظيم بيانات الطلاب ومتابعة الفصول وتوثيق الملاحظات بسهولة.</p>
+          <div class="auth-points">
+            <div class="auth-point"><svg class="icon"><use href="#icon-check"/></svg><span>ملفات الطلاب والفصول في مكان واحد</span></div>
+            <div class="auth-point"><svg class="icon"><use href="#icon-check"/></svg><span>تسجيل المخالفات ومراجعة سجل الطالب</span></div>
+          </div>
+        </div>
+        <div class="auth-foot">بوابة المتابعة المدرسية · <span id="currentYear"></span></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="appShell" class="app-shell" hidden>
+    <div id="mobileOverlay" class="mobile-overlay" data-action="close-menu"></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-lockup">
+          <div class="logo-mark" aria-hidden="true"><img src="/assets/logo.png" alt=""></div>
+          <div><p class="brand-title">السويدي الدولية</p><p class="brand-subtitle">للتكنولوجيا التطبيقية</p></div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" aria-label="القائمة الرئيسية">
+        <p class="nav-label">القائمة الرئيسية</p>
+        <button class="nav-item active" type="button" data-nav="overview"><svg class="icon"><use href="#icon-home"/></svg>نظرة عامة</button>
+        <button class="nav-item" type="button" data-nav="students"><svg class="icon"><use href="#icon-users"/></svg>الطلاب</button>
+        <button class="nav-item" type="button" data-nav="classes"><svg class="icon"><use href="#icon-grid"/></svg>الفصول الدراسية</button>
+        <button class="nav-item" type="button" data-nav="reports"><svg class="icon"><use href="#icon-file"/></svg>التقارير</button>
+        <button class="nav-item" type="button" data-nav="settings"><svg class="icon"><use href="#icon-settings"/></svg>الإعدادات</button>
+        <button id="accountsNav" class="nav-item" type="button" data-nav="accounts" hidden><svg class="icon"><use href="#icon-users"/></svg>الحسابات</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note"><strong>متابعة آمنة ومنظمة</strong><span>تُحفظ المخالفات على ملف الطالب لتسهيل المتابعة من فريق شؤون الطلاب.</span></div>
+      <div class="profile">
+        <div id="profileAvatar" class="avatar">م</div>
+        <div class="profile-copy"><strong id="profileName">المختص</strong><span id="profileRole">أخصائي شؤون الطلاب</span></div>
+        <button class="text-button" type="button" aria-label="تسجيل الخروج" title="تسجيل الخروج" data-action="logout"><svg class="icon"><use href="#icon-logout"/></svg></button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-button" type="button" aria-label="فتح القائمة" data-action="toggle-menu"><svg class="icon"><use href="#icon-menu"/></svg></button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">نظرة عامة</h1>
+          <p id="pageSubtitle">متابعة يومية لشؤون الطلاب والمخالفات</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" type="button" aria-label="تغيير المظهر" title="تغيير المظهر" data-action="toggle-theme"><svg class="icon" id="themeIcon"><use href="#icon-moon"/></svg></button>
+          <button class="icon-button language-button" type="button" aria-label="تغيير اللغة" title="تغيير اللغة" data-action="toggle-language"><span id="languageButtonLabel">EN</span></button>
+          <button class="btn btn-primary" type="button" data-action="new-violation"><svg class="icon"><use href="#icon-plus"/></svg><span>تسجيل مخالفة</span></button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="dataAlert" class="data-alert" role="alert" hidden><svg class="icon"><use href="#icon-alert"/></svg><span id="dataAlertText"></span><button class="btn btn-small btn-secondary" type="button" data-action="reload">إعادة المحاولة</button></div>
+
+        <section id="overviewPanel" data-view-panel="overview">
+          <div class="welcome-banner">
+            <div class="welcome-copy">
+              <div class="welcome-eyebrow">نظام شؤون الطلاب · لوحة المتابعة</div>
+              <h2>أهلًا بك في لوحة المتابعة</h2>
+              <p>كل ما تحتاجه لمتابعة الطلاب والفصول وتوثيق المخالفات في واجهة واحدة سهلة.</p>
+            </div>
+            <div class="welcome-date"><strong id="todayDate"></strong><span id="todayDay"></span></div>
+          </div>
+
+          <div class="section-heading"><div><h2>ملخص المدرسة</h2><p>نظرة سريعة على بيانات المتابعة الحالية</p></div><div class="status-line"><span class="status-dot"></span><span id="connectionStatus">متصل بالنظام</span></div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon"><svg class="icon"><use href="#icon-users"/></svg></div><div class="stat-copy"><span>إجمالي الطلاب</span><strong id="totalStudents">—</strong><small>طلاب مسجلون بالنظام</small></div></article>
+            <article class="stat-card"><div class="stat-icon"><svg class="icon"><use href="#icon-grid"/></svg></div><div class="stat-copy"><span>الفصول الدراسية</span><strong id="totalClasses">—</strong><small>فصول متاحة للمتابعة</small></div></article>
+            <article class="stat-card"><div class="stat-icon"><svg class="icon"><use href="#icon-alert"/></svg></div><div class="stat-copy"><span>مخالفات الدرجة الأولى</span><strong id="levelOne">—</strong><small>إجمالي الحالات المسجلة</small></div></article>
+            <article class="stat-card"><div class="stat-icon"><svg class="icon"><use href="#icon-file"/></svg></div><div class="stat-copy"><span>إجمالي المخالفات</span><strong id="totalViolations">—</strong><small>لكل درجات المخالفات</small></div></article>
+          </div>
+
+          <div class="insight-grid">
+            <article class="insight-card">
+              <h3>توزيع المخالفات حسب الدرجة</h3>
+              <p>ملخص الحالات المسجلة على ملفات الطلاب</p>
+              <div id="violationChart" class="chart-bars" role="img" aria-label="رسم يوضح توزيع المخالفات حسب الدرجة"></div>
+            </article>
+            <article class="insight-card">
+              <h3>مؤشرات المتابعة</h3>
+              <p>اختصارات للمهام الأكثر استخدامًا</p>
+              <div class="quick-actions">
+                <button class="btn btn-secondary" type="button" data-nav="students"><svg class="icon"><use href="#icon-users"/></svg>عرض الطلاب</button>
+                <button class="btn btn-secondary" type="button" data-nav="reports"><svg class="icon"><use href="#icon-file"/></svg>فتح التقارير</button>
+                <button class="btn btn-primary" type="button" data-action="new-violation"><svg class="icon"><use href="#icon-plus"/></svg>تسجيل مخالفة</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-heading"><div><h2>الفصول الدراسية</h2><p>اختر فصلًا لعرض طلابه</p></div><button class="btn btn-secondary btn-small" type="button" data-nav="classes">عرض كل الفصول</button></div>
+          <div id="classQuickGrid" class="class-grid"></div>
+
+          <div class="section-heading"><div><h2>الطلاب</h2><p>بحث سريع وفتح سجل الطالب</p></div><button class="btn btn-secondary btn-small" type="button" data-nav="students">عرض كل الطلاب</button></div>
+          <div class="toolbar">
+            <label class="search-control"><svg class="icon"><use href="#icon-search"/></svg><input id="overviewSearch" class="field-control" type="search" placeholder="ابحث باسم الطالب أو رقمه"></label>
+            <div class="toolbar-actions"><button class="btn btn-secondary btn-small" type="button" data-action="reload"><svg class="icon"><use href="#icon-refresh"/></svg>تحديث البيانات</button></div>
+          </div>
+          <div id="overviewStudents"></div>
+        </section>
+
+        <section id="studentsPanel" data-view-panel="students" hidden>
+          <div class="section-heading"><div><h2>دليل الطلاب</h2><p>ابحث عن الطالب أو صفِّ القائمة حسب الفصل</p></div><div style="display:flex;align-items:center;gap:12px"><span class="status-line"><span class="status-dot"></span><span id="studentCountLabel">0 طالب</span></span><button id="addStudentButton" class="btn btn-primary btn-small" type="button" data-action="new-student" hidden><svg class="icon"><use href="#icon-plus"/></svg>إضافة طالب</button></div></div>
+          <div class="toolbar">
+            <label class="search-control"><svg class="icon"><use href="#icon-search"/></svg><input id="studentSearch" class="field-control" type="search" placeholder="اسم الطالب أو رقم الطالب"></label>
+            <div class="toolbar-actions">
+              <select id="classFilter" class="field-control filter-select" aria-label="تصفية حسب الفصل"><option value="">كل الفصول</option></select>
+              <button class="btn btn-secondary btn-small" type="button" data-action="reload"><svg class="icon"><use href="#icon-refresh"/></svg>تحديث</button>
+            </div>
+          </div>
+          <div id="studentDirectory"></div>
+        </section>
+
+        <section id="studentProfilePanel" data-view-panel="student-profile" hidden>
+          <div id="studentProfileContent" class="loading-state">جارٍ تحميل ملف الطالب...</div>
+        </section>
+
+        <section id="classesPanel" data-view-panel="classes" hidden>
+          <div class="section-heading"><div><h2>الفصول الدراسية</h2><p>استعرض الفصول وعدد الطلاب المسجلين بكل فصل</p></div><span id="catalogClassCount" class="status-line"></span></div>
+          <div id="classCatalog" class="class-catalog"></div>
+        </section>
+
+        <section id="reportsPanel" data-view-panel="reports" hidden>
+          <div class="section-heading"><div><h2>تقارير المخالفات</h2><p>حدد الفترة والمرشحات ثم نزّل ملف Excel</p></div></div>
+          <div class="report-card">
+            <form id="reportForm" class="form-grid">
+              <div class="field"><label for="reportStart">من تاريخ</label><input id="reportStart" class="field-control" type="date"></div>
+              <div class="field"><label for="reportEnd">إلى تاريخ</label><input id="reportEnd" class="field-control" type="date"></div>
+              <div class="field"><label for="reportLevel">درجة المخالفة</label><select id="reportLevel" class="field-control"><option value="">كل الدرجات</option><option value="1">الأولى</option><option value="2">الثانية</option><option value="3">الثالثة</option><option value="4">الرابعة</option></select></div>
+              <div class="field"><label for="reportClass">الفصل</label><select id="reportClass" class="field-control"><option value="">كل الفصول</option></select></div>
+              <div class="field full"><button id="exportReportButton" class="btn btn-primary" type="submit"><svg class="icon"><use href="#icon-file"/></svg>تصدير ملف Excel</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section id="accountsPanel" data-view-panel="accounts" hidden>
+          <div class="section-heading"><div><h2>إدارة الحسابات</h2><p>إنشاء حسابات المختصين وإدارة الوصول إلى النظام</p></div><button class="btn btn-primary btn-small" type="button" data-action="new-account"><svg class="icon"><use href="#icon-plus"/></svg>إضافة حساب</button></div>
+          <div id="accountList" class="account-list"><div class="loading-state">جارٍ تحميل الحسابات...</div></div>
+        </section>
+
+        <section id="settingsPanel" data-view-panel="settings" hidden>
+          <div class="section-heading"><div><h2>إعدادات الحساب والموقع</h2><p>غيّر طريقة العرض واللغة وحدّث كلمة مرور حسابك.</p></div></div>
+          <div class="settings-grid">
+            <article class="settings-card">
+              <h3>المظهر واللغة</h3>
+              <p>تُحفظ هذه التفضيلات على هذا الجهاز فقط.</p>
+              <div class="field"><label for="settingsTheme">لون الموقع</label><select id="settingsTheme" class="field-control"><option value="light">فاتح (أبيض)</option><option value="dark">داكن</option></select></div>
+              <div class="field"><label for="settingsLanguage">لغة الموقع</label><select id="settingsLanguage" class="field-control"><option value="ar">العربية</option><option value="en">English</option></select></div>
+            </article>
+            <article class="settings-card">
+              <h3>تغيير كلمة المرور</h3>
+              <p>أدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة من 12 حرفًا على الأقل. ستحتاج إلى تسجيل الدخول مجددًا بعد الحفظ.</p>
+              <form id="passwordChangeForm">
+                <div class="field"><label for="currentPassword">كلمة المرور الحالية</label><input id="currentPassword" class="field-control" name="current_password" type="password" autocomplete="current-password" maxlength="256" required></div>
+                <div class="field"><label for="newPassword">كلمة المرور الجديدة</label><input id="newPassword" class="field-control" name="new_password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></div>
+                <div class="field"><label for="confirmPassword">تأكيد كلمة المرور الجديدة</label><input id="confirmPassword" class="field-control" name="confirm_password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></div>
+                <button id="changePasswordButton" class="btn btn-primary" type="submit">حفظ كلمة المرور</button>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <nav class="bottom-nav" aria-label="التنقل السريع">
+          <button class="nav-item active" type="button" data-nav="overview"><svg class="icon"><use href="#icon-home"/></svg>الرئيسية</button>
+          <button class="nav-item" type="button" data-nav="students"><svg class="icon"><use href="#icon-users"/></svg>الطلاب</button>
+          <button class="nav-item" type="button" data-nav="classes"><svg class="icon"><use href="#icon-grid"/></svg>الفصول</button>
+          <button class="nav-item" type="button" data-nav="reports"><svg class="icon"><use href="#icon-file"/></svg>التقارير</button>
+          <button class="nav-item" type="button" data-nav="settings"><svg class="icon"><use href="#icon-settings"/></svg>إعدادات</button>
+        </nav>
+        <footer style="padding-top:30px;color:var(--muted);text-align:center;font-size:10px">السويدي الدولية للتكنولوجيا التطبيقية · نظام شؤون الطلاب</footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="dialogBackdrop" class="backdrop" aria-hidden="true">
+    <section id="dialogContent" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const state = {
+      user: null,
+      students: [],
+      classes: [],
+      violationTypes: [],
+      accounts: [],
+      profileStudent: null,
+      currentView: "overview",
+      classFilter: "",
+      searchText: "",
+      studentLimit: 30
+    };
+
+    const translations = new Map([
+      ["السويدي الدولية للتكنولوجيا التطبيقية", "Elsewedy International Applied Technology School"],
+      ["السويدي الدولية", "Elsewedy International"],
+      ["للتكنولوجيا التطبيقية", "Applied Technology School"],
+      ["نظام شؤون الطلاب", "Student Affairs"],
+      ["نظرة عامة", "Overview"], ["القائمة الرئيسية", "Main menu"], ["الطلاب", "Students"],
+      ["الرئيسية", "Home"], ["المختص", "Staff member"], ["فتح القائمة", "Open menu"],
+      ["إعادة المحاولة", "Retry"], ["التنقل السريع", "Quick navigation"],
+      ["اختصارات للمهام الأكثر استخدامًا", "Shortcuts to common tasks"],
+      ["عرض كل الطلاب", "View all students"], ["جارٍ تحميل الحسابات...", "Loading accounts..."],
+      ["الفصول الدراسية", "Classes"], ["الفصول", "Classes"], ["التقارير", "Reports"],
+      ["إدارة الحسابات", "Account management"], ["الحسابات", "Accounts"], ["الإعدادات", "Settings"],
+      ["إعدادات", "Settings"], ["إعدادات الحساب والموقع", "Account and site settings"],
+      ["متابعة آمنة ومنظمة", "Secure, organized follow-up"],
+      ["تُحفظ المخالفات على ملف الطالب لتسهيل المتابعة من فريق شؤون الطلاب.", "Violations are recorded in each student's file for easy follow-up."],
+      ["تسجيل الخروج", "Sign out"], ["تغيير المظهر", "Toggle appearance"], ["تغيير اللغة", "Change language"],
+      ["تسجيل مخالفة", "Record a violation"], ["تسجيل الدخول", "Sign in"],
+      ["سجّل الدخول بحسابك للوصول إلى متابعة الطلاب والفصول وتسجيل المخالفات.", "Sign in to manage students, classes, and violations."],
+      ["البريد الإلكتروني", "Email address"], ["كلمة المرور", "Password"],
+      ["أدخل كلمة المرور", "Enter your password"], ["دخول إلى النظام", "Sign in"],
+      ["للموظفين والمختصين المعتمدين فقط", "For authorized staff only"],
+      ["لا توجد مدة انتهاء محددة للجلسة على هذا المتصفح. قد يمسحها المتصفح عند إغلاقه أو حذف بيانات التصفح. لا تستخدم جهازًا مشتركًا، وسجّل الخروج بعد الانتهاء.", "This browser session has no fixed expiry. Your browser may clear it when closed or when browsing data is deleted. Do not use a shared device; sign out when finished."],
+      ["متابعة أفضل،", "Better follow-up,"], ["ورعاية أقرب لكل طالب.", "better support for every student."],
+      ["منصة موحّدة تساعد الأخصائيين على تنظيم بيانات الطلاب ومتابعة الفصول وتوثيق الملاحظات بسهولة.", "One place to organize student records, classes, and follow-up notes."],
+      ["ملفات الطلاب والفصول في مكان واحد", "Student and class records in one place"],
+      ["تسجيل المخالفات ومراجعة سجل الطالب", "Record violations and review student histories"],
+      ["بوابة المتابعة المدرسية", "School follow-up portal"],
+      ["السويدي الدولية للتكنولوجيا التطبيقية · نظام شؤون الطلاب", "Elsewedy International Applied Technology School · Student Affairs"],
+      ["متابعة يومية لشؤون الطلاب والمخالفات", "Daily student affairs overview"],
+      ["أهلًا بك في لوحة المتابعة", "Welcome to your dashboard"],
+      ["كل ما تحتاجه لمتابعة الطلاب والفصول وتوثيق المخالفات في واجهة واحدة سهلة.", "A clear workspace for student, class, and violation records."],
+      ["نظام شؤون الطلاب · لوحة المتابعة", "Student Affairs · Dashboard"],
+      ["ملخص المدرسة", "School summary"], ["نظرة سريعة على بيانات المتابعة الحالية", "A quick view of current follow-up data"],
+      ["متصل بالنظام", "Connected"], ["جاري تحديث البيانات", "Updating data"], ["البيانات محدثة", "Data updated"],
+      ["تعذّر تحديث البيانات", "Could not update data"],
+      ["إجمالي الطلاب", "Total students"], ["طلاب مسجلون بالنظام", "Students in the system"],
+      ["الفصول المتاحة للمتابعة", "Classes available"], ["فصول متاحة للمتابعة", "Classes available"],
+      ["مخالفات الدرجة الأولى", "First-degree violations"], ["إجمالي الحالات المسجلة", "Recorded cases"],
+      ["إجمالي المخالفات", "Total violations"], ["لكل درجات المخالفات", "Across all levels"],
+      ["توزيع المخالفات حسب الدرجة", "Violations by level"],
+      ["ملخص الحالات المسجلة على ملفات الطلاب", "Summary of recorded student cases"],
+      ["مؤشرات المتابعة", "Follow-up indicators"], ["أعداد المخالفات مقسمة حسب درجتها", "Violations grouped by level"],
+      ["الفصول الدراسية", "Classes"], ["اختر فصلًا لعرض طلابه", "Choose a class to view its students"],
+      ["عرض كل الفصول", "View all classes"], ["الطلاب", "Students"],
+      ["بحث سريع وفتح سجل الطالب", "Search and open a student record"],
+      ["ابحث باسم الطالب أو رقمه", "Search by student name or ID"],
+      ["تحديث البيانات", "Refresh data"], ["دليل الطلاب", "Student directory"],
+      ["ابحث عن الطالب أو صفِّ القائمة حسب الفصل", "Search students or filter by class"],
+      ["طالب", "students"], ["إضافة طالب", "Add student"], ["اسم الطالب أو رقم الطالب", "Student name or ID"],
+      ["تصفية حسب الفصل", "Filter by class"], ["تحديث", "Refresh"], ["كل الفصول", "All classes"],
+      ["الطالب", "Student"], ["الفصل", "Class"], ["الرقم القومي", "National ID"],
+      ["المخالفات", "Violations"], ["الإجراءات", "Actions"], ["السجل", "Record"],
+      ["مخالفة", "Violation"], ["تعديل", "Edit"], ["حذف", "Delete"],
+      ["لا يوجد طلاب مطابقون للعرض.", "No matching students."],
+      ["جرّب تغيير البحث أو اختيار فصل آخر.", "Try changing the search or selecting another class."],
+      ["رقم الطالب:", "Student ID:"], ["فصل ", "Class "], ["طالب بدون اسم", "Unnamed student"],
+      ["لا توجد فصول مسجلة في قاعدة البيانات.", "No classes found."],
+      ["عرض الفصول والطلاب المسجلين بها", "Classes and enrolled students"],
+      ["الفصل الدراسي · رقم", "Class · No."], ["عرض طلاب الفصل", "View class students"],
+      ["ملف الطالب", "Student profile"], ["بيانات الطالب وسجل المتابعة", "Student details and follow-up history"],
+      ["العودة إلى الطلاب", "Back to students"], ["رقم الطالب", "Student ID"],
+      ["رمز الطالب", "Student code"], ["تصدير ملف الطالب", "Export student file"],
+      ["رقم السجل", "Record ID"], ["بحث في سجل المخالفات", "Search violation history"],
+      ["تصفية حسب الدرجة", "Filter by level"], ["كل الدرجات", "All levels"],
+      ["لا توجد مخالفات تطابق البحث.", "No violations match your search."],
+      ["الإجراء", "Action"], ["المسؤول", "Recorded by"],
+      ["ملخص الطالب", "Student summary"], ["متابعة المخالفات المسجلة في ملف الطالب", "Violations recorded in this student's file"],
+      ["السجل التفصيلي", "Detailed history"], ["الأحدث أولًا · تعرض الملاحظات والإجراءات المسجلة", "Newest first · notes and actions are shown"],
+      ["لا توجد مخالفات مسجلة على هذا الطالب حتى الآن.", "No violations have been recorded for this student."],
+      ["الدرجة الأولى", "Level one"], ["الدرجة الثانية", "Level two"], ["الدرجة الثالثة", "Level three"], ["الدرجة الرابعة", "Level four"],
+      ["الدرجة", "Level"], ["الإجراء:", "Action:"], ["غير محدد", "Not specified"], ["المسؤول:", "Recorded by:"],
+      ["حذف المخالفة", "Delete violation"], ["تعديل بيانات الطالب", "Edit student details"],
+      ["لا يوجد وصف إضافي.", "No additional description."],
+      ["الفصول الدراسية", "Classes"], ["استعرض الفصول وعدد الطلاب المسجلين بكل فصل", "Browse classes and student counts"],
+      ["تقارير المخالفات", "Violation reports"], ["حدد الفترة والمرشحات ثم نزّل ملف Excel", "Select a date range and filters, then download an Excel report"],
+      ["من تاريخ", "From"], ["إلى تاريخ", "To"], ["درجة المخالفة", "Violation level"],
+      ["كل الدرجات", "All levels"], ["الأولى", "First"], ["الثانية", "Second"], ["الثالثة", "Third"], ["الرابعة", "Fourth"],
+      ["تصدير ملف Excel", "Export Excel"], ["إدارة الحسابات", "Manage accounts"],
+      ["إنشاء حسابات المختصين وإدارة الوصول إلى النظام", "Create staff accounts and manage access"],
+      ["إضافة حساب", "Add account"], ["إضافة حساب جديد", "Add a new account"],
+      ["اسم الموظف", "Staff name"], ["كلمة مرور مؤقتة (12 حرفًا على الأقل)", "Temporary password (at least 12 characters)"],
+      ["سلّم كلمة المرور للموظف بطريقة آمنة. لا تُعرض أو تُرسل عبر النظام بعد حفظ الحساب.", "Share the password securely. It cannot be viewed again after saving."],
+      ["إنشاء الحساب", "Create account"], ["مالك النظام", "System owner"], ["مدير المدرسة", "School principal"],
+      ["أخصائي شؤون الطلاب", "Student affairs specialist"], ["أخصائي", "Specialist"], ["حسابك", "Your account"],
+      ["إعدادات الحساب والموقع", "Account and site settings"],
+      ["غيّر طريقة العرض واللغة وحدّث كلمة مرور حسابك.", "Change the appearance, language, and your account password."],
+      ["المظهر واللغة", "Appearance and language"],
+      ["تُحفظ هذه التفضيلات على هذا الجهاز فقط.", "These preferences are saved on this device only."],
+      ["لون الموقع", "Theme"], ["فاتح (أبيض)", "Light (white)"], ["داكن", "Dark"],
+      ["لغة الموقع", "Language"], ["العربية", "Arabic"], ["تغيير كلمة المرور", "Change password"],
+      ["أدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة من 12 حرفًا على الأقل. ستحتاج إلى تسجيل الدخول مجددًا بعد الحفظ.", "Enter your current password and choose a new one with at least 12 characters. You will need to sign in again."],
+      ["كلمة المرور الحالية", "Current password"], ["كلمة المرور الجديدة", "New password"],
+      ["تأكيد كلمة المرور الجديدة", "Confirm new password"], ["حفظ كلمة المرور", "Save password"],
+      ["تم تغيير كلمة المرور. سجّل الدخول باستخدام كلمة المرور الجديدة.", "Password changed. Sign in with your new password."],
+      ["الموظفين والمختصين المعتمدين فقط", "Authorized staff only"],
+      ["أدخل بيانات الحالة لحفظها في سجل الطالب.", "Enter the incident details to add them to the student's record."],
+      ["الطالب", "Student"], ["اختر الطالب", "Choose a student"], ["نوع المخالفة", "Violation type"],
+      ["اختر نوع المخالفة", "Choose a violation type"], ["تاريخ ووقت الواقعة", "Date and time"],
+      ["اسم المسؤول عن التسجيل", "Recorded by"], ["اسم الأخصائي أو المعلم", "Staff member name"],
+      ["الإجراء المتخذ", "Action taken"], ["تنبيه، استدعاء ولي أمر...", "Warning, guardian meeting..."],
+      ["تفاصيل الواقعة", "Incident details"], ["اكتب وصفًا مختصرًا وواضحًا للمخالفة", "Briefly describe the incident"],
+      ["حفظ المخالفة", "Save violation"], ["حفظ البيانات", "Save changes"], ["إلغاء", "Cancel"],
+      ["إغلاق", "Close"], ["جارٍ الحفظ...", "Saving..."], ["جارٍ التحقق...", "Checking..."],
+      ["تم تسجيل المخالفة بنجاح.", "Violation recorded."], ["تم حذف المخالفة.", "Violation deleted."],
+      ["هل تريد حذف هذه المخالفة نهائيًا؟", "Delete this violation permanently?"],
+      ["تم حذف الطالب وسجل مخالفاته.", "Student and violation history deleted."],
+      ["هذه الصفحة مخصصة لمالك النظام.", "This page is for the system owner."],
+      ["تغيير", "Change"], ["حفظ", "Save"], ["اختر الفصل", "Choose a class"],
+      ["الرقم القومي (اختياري)", "National ID (optional)"], ["رابط الصورة (اختياري)", "Photo URL (optional)"],
+      ["أو رابط HTTPS", "or an HTTPS URL"], ["لا توجد بيانات طلاب. حدّث القائمة أو تحقق من اتصال قاعدة البيانات.", "No student data. Refresh or check the database connection."],
+      ["لا توجد أنواع مخالفات معرفة في قاعدة البيانات.", "No violation types are configured."],
+      ["تعذر الاتصال بالخادم:", "Could not connect to the server:"],
+      ["تعذر الوصول إلى الخادم. شغّل FastAPI وافتح الموقع من http://127.0.0.1:8000", "Cannot reach the server. Start FastAPI and open the site at http://127.0.0.1:8000"],
+      ["تعذر تنفيذ الطلب، حاول مرة أخرى.", "Could not complete the request. Please try again."],
+      ["فتح التقارير", "Open reports"], ["عرض الطلاب", "View students"],
+      ["عرض", "View"], ["طالب إضافي", "more students"],
+      ["إظهار كلمة المرور", "Show password"], ["إخفاء كلمة المرور", "Hide password"],
+      ["رسم يوضح توزيع المخالفات حسب الدرجة", "Chart showing violations by level"],
+      ["إجمالي الحالات", "Total cases"], ["درجة أولى", "Level one"], ["درجة ثانية", "Level two"],
+      ["درجة ثالثة", "Level three"], ["درجة رابعة", "Level four"],
+      ["تم تغيير كلمة المرور. سجّل الدخول باستخدام كلمة المرور الجديدة.", "Password changed. Sign in with your new password."],
+      ["كلمة المرور الجديدة يجب ألا تقل عن 12 حرفًا.", "The new password must be at least 12 characters."],
+      ["تأكيد كلمة المرور غير مطابق.", "The password confirmation does not match."],
+      ["تم تحديث كلمة المرور. أبلغ صاحب الحساب بها بطريقة آمنة.", "Password updated. Share it with the account holder securely."],
+      ["إعادة تعيين كلمة المرور", "Reset password"],
+      ["سيُطلب من الموظف استخدام كلمة المرور الجديدة عند تسجيل الدخول القادم.", "The staff member will use the new password at their next sign-in."],
+      ["كلمة مرور جديدة لـ", "New password for"],
+      ["يجب ألا تقل كلمة المرور عن 12 حرفًا. أرسلها للموظف عبر قناة آمنة.", "Use at least 12 characters. Send it through a secure channel."],
+      ["لأسباب أمنية، غيّر كلمة مرور حسابك من الإعدادات.", "For security, change your own password in Settings."],
+      ["تم إنشاء الحساب.", "Account created."], ["تعذر العثور على بيانات الطالب.", "Student not found."],
+      ["إدارة بيانات الطلاب مخصصة لمالك النظام.", "Only the system owner can manage student records."],
+      ["تعذر تحميل ملف الطالب وسجل المتابعة...", "Loading student record..."],
+      ["جارٍ تحميل ملف الطالب...", "Loading student record..."],
+      ["1.1 — التأخر عن الطابور الصباحي أو عدم المشاركة فيه دون عذر مقبول", "1.1 — Late to or absent from morning assembly without an accepted excuse"],
+      ["1.2 — التأخر عن الحضور إلى المدرسة بعد بدء الحصة الدراسية دون عذر مقبول", "1.2 — Arriving at school after classes begin without an accepted excuse"],
+      ["1.3 — عدم الالتزام بالزي المدرسي أو الزي الخاص بالمدرسة دون عذر مقبول", "1.3 — Not wearing the required school uniform without an accepted excuse"],
+      ["1.4 — تخريب الكراسي أو المقاعد الدراسية أو إتلاف أدوات المدرسة", "1.4 — Damaging desks, chairs, or school equipment"],
+      ["1.5 — عدم إحضار الكتب والأدوات المدرسية دون عذر مقبول", "1.5 — Not bringing required books or school supplies without an accepted excuse"],
+      ["1.6 — مخالفة قواعد السلوك الإيجابي داخل الفصل أو خارجه، مثل المحافظة على الهدوء والانضباط", "1.6 — Breaking classroom or school conduct rules, including quiet and orderly behavior"],
+      ["1.7 — عدم المشاركة في الأنشطة المدرسية الرسمية دون عذر مقبول", "1.7 — Missing official school activities without an accepted excuse"],
+      ["1.8 — التغيب عن الحصص الدراسية دون عذر مقبول", "1.8 — Missing classes without an accepted excuse"],
+      ["1.9 — عدم تسليم الواجبات والتكليفات المدرسية في الوقت المحدد", "1.9 — Not submitting assignments on time"],
+      ["1.10 — إساءة استخدام الأجهزة الإلكترونية أو التصوير والتسجيل داخل الفصل", "1.10 — Misusing electronic devices or recording in class"],
+      ["1.11 — كل ما هو شبيه بهذه المخالفات وفق تقدير لجنة المدرسة", "1.11 — Similar conduct as determined by the school committee"],
+      ["2.1 — الغياب دون عذر في الأيام السابقة للإجازات الرسمية أو التالية لها", "2.1 — Unexcused absence immediately before or after an official holiday"],
+      ["2.2 — الدخول إلى الفصل أو الخروج منه دون استئذان", "2.2 — Entering or leaving class without permission"],
+      ["2.3 — عدم إحضار الأدوات المدرسية دون عذر مقبول", "2.3 — Not bringing school supplies without an accepted excuse"],
+      ["2.4 — التدخين أو حيازة أو ترويج مواد ممنوعة داخل المدرسة", "2.4 — Smoking, possessing, or distributing prohibited substances at school"],
+      ["2.5 — إثارة الفتن الطائفية أو القبلية أو المساس بقيم المجتمع", "2.5 — Inciting sectarian or tribal conflict or violating community values"],
+      ["2.6 — الكتابة على الأثاث المدرسي أو العبث بممتلكات المدرسة", "2.6 — Writing on school furniture or tampering with school property"],
+      ["2.7 — إحضار الهاتف المحمول أو إساءة استخدامه في المدرسة", "2.7 — Bringing or misusing a mobile phone at school"],
+      ["2.8 — كل ما هو شبيه بهذه المخالفات وفق تقدير لجنة المدرسة", "2.8 — Similar conduct as determined by the school committee"],
+      ["3.1 — التخريب أو إتلاف ممتلكات المدرسة", "3.1 — Vandalizing or damaging school property"],
+      ["3.2 — السب أو القذف", "3.2 — Insults or defamation"],
+      ["3.3 — نقل الواجبات أو الأبحاث أو المشروعات ونسب أعمال الآخرين للنفس", "3.3 — Copying assignments, research, or projects and claiming others' work"],
+      ["3.4 — الإساءة أو التطاول على الطلاب أو العاملين في المدرسة", "3.4 — Abusing or insulting students or school staff"],
+      ["3.5 — التدخين أو حيازة أو ترويج مواد ممنوعة داخل المدرسة", "3.5 — Smoking, possessing, or distributing prohibited substances at school"],
+      ["3.6 — رفض تعليمات المختصين أو عدم تسليم المواد المدرسية المستعارة", "3.6 — Refusing staff instructions or not returning borrowed school materials"],
+      ["3.7 — مغادرة المدرسة دون إذن أو تصريح", "3.7 — Leaving school without authorization"],
+      ["3.8 — مضايقة الطلاب أو التنمر عليهم في المدرسة أو عبر وسائل التواصل الاجتماعي", "3.8 — Harassing or bullying students at school or online"],
+      ["3.9 — انتحال شخصية الغير في المعاملات المدرسية أو تزوير الوثائق", "3.9 — Impersonation in school matters or document forgery"],
+      ["3.10 — إتلاف أو تخريب أثاث المدرسة وأدواتها", "3.10 — Damaging school furniture or equipment"],
+      ["3.11 — الغش أو التحضير له أو تداول مواد الاختبارات", "3.11 — Cheating, preparing to cheat, or sharing exam materials"],
+      ["3.12 — الاعتداء الجسدي على الآخرين أو التسبب في إصابتهم", "3.12 — Physically assaulting or injuring another person"],
+      ["3.13 — مخالفة تعليمات الأمن والسلامة في المدرسة", "3.13 — Violating school safety instructions"],
+      ["3.14 — تصوير أو نشر محتوى مدرسي دون إذن أو بما يسيء للآخرين", "3.14 — Recording or sharing school content without permission or to harm others"],
+      ["3.15 — كل ما هو شبيه بهذه المخالفات وفق تقدير لجنة المدرسة", "3.15 — Similar conduct as determined by the school committee"],
+      ["4.1 — ارتكاب فعل قد يشكل جريمة جنائية ويعاقب عليها القانون", "4.1 — Conduct that may constitute a criminal offense under the law"],
+      ["Current password is incorrect", "Current password is incorrect"],
+      ["Your account is no longer active", "Your account is no longer active"],
+      ["Please sign in to continue", "Please sign in to continue"]
+    ]);
+
+    const language = (() => {
+      try { return localStorage.getItem("school-language") === "en" ? "en" : "ar"; }
+      catch (_) { return "ar"; }
+    })();
+    const locale = () => language === "en" ? "en-US" : "ar-EG";
+    const exactTranslations = new Map(translations);
+    const arabicApiMessages = new Map([
+      ["Invalid email or password", "البريد الإلكتروني أو كلمة المرور غير صحيحة"],
+      ["Please sign in to continue", "سجّل الدخول للمتابعة"],
+      ["Your session expired or your password changed", "انتهت الجلسة أو تم تغيير كلمة المرور"],
+      ["Only the system owner can manage accounts", "إدارة الحسابات مخصصة لمالك النظام فقط"],
+      ["Only the system owner can manage student records", "إدارة بيانات الطلاب مخصصة لمالك النظام فقط"],
+      ["Current password is incorrect", "كلمة المرور الحالية غير صحيحة"],
+      ["Use the account settings page to change your own password", "غيّر كلمة مرورك من إعدادات الحساب"],
+      ["Account not found", "الحساب غير موجود"]
+    ]);
+    const translateText = value => {
+      if (language !== "en") {
+        let result = value;
+        for (const [english, arabic] of arabicApiMessages) result = result.replaceAll(english, arabic);
+        return result;
+      }
+
+      const leading = value.match(/^\s*/)[0];
+      const trailing = value.match(/\s*$/)[0];
+      const text = value.slice(leading.length, value.length - trailing.length || undefined);
+      if (exactTranslations.has(text)) {
+        return `${leading}${exactTranslations.get(text)}${trailing}`;
+      }
+
+      const patterns = [
+        [/^السجل الدراسي للطالب (.+)$/, (_, name) => `Student record for ${name}`],
+        [/^رقم الطالب: (.+)$/, (_, id) => `Student ID: ${id}`],
+        [/^رقم الطالب (.+?) · (.+)$/, (_, id, className) => `Student ID ${id} · ${className}`],
+        [/^فصل (.+)$/, (_, name) => `Class ${name}`],
+        [/^الفصل الدراسي · رقم (.+)$/, (_, id) => `Class · No. ${id}`],
+        [/^مخالفة رقم (.+)$/, (_, id) => `Violation #${id}`],
+        [/^(\d+) طالب إضافي$/, (_, count) => `View ${count} more students`],
+        [/^(\d+) طالب$/, (_, count) => `${count} ${count === "1" ? "student" : "students"}`],
+        [/^(\d+) فصل$/, (_, count) => `${count} ${count === "1" ? "class" : "classes"}`],
+        [/^(\d+) مخالفة$/, (_, count) => `${count} ${count === "1" ? "violation" : "violations"}`],
+        [/^الدرجة (\d+)$/, (_, level) => `Level ${level}`],
+        [/^درجة (\d+)$/, (_, level) => `Level ${level}`],
+        [/^الإجراء: (.+) · المسؤول: (.+)$/, (_, action, staff) =>
+          `Action: ${exactTranslations.get(action) || action} · Recorded by: ${exactTranslations.get(staff) || staff}`],
+        [/^فتح ملف (.+)$/, (_, name) => `Open profile for ${name}`],
+        [/^تم تسجيل المخالفة رقم (.+) بنجاح\.$/, (_, id) => `Violation #${id} recorded.`],
+        [/^تعذر الاتصال بالخادم: (.+)$/, (_, message) => `Could not connect to the server: ${message}`]
+      ];
+      for (const [pattern, format] of patterns) {
+        const match = text.match(pattern);
+        if (match) return `${leading}${format(...match)}${trailing}`;
+      }
+      return value;
+    };
+
+    function translateDocument(root = document.body) {
+      if (language !== "en") return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement?.closest("script,style")) continue;
+        node.nodeValue = translateText(node.nodeValue);
+      }
+      root.querySelectorAll?.("[placeholder],[title],[aria-label]").forEach(element => {
+        for (const attribute of ["placeholder", "title", "aria-label"]) {
+          if (element.hasAttribute(attribute)) {
+            element.setAttribute(attribute, translateText(element.getAttribute(attribute)));
+          }
+        }
+      });
+    }
+
+    function openAccountPasswordForm(email) {
+      const account = state.accounts.find(item => item.email.toLowerCase() === email.toLowerCase());
+      if (!account || account.email.toLowerCase() === state.user.email.toLowerCase()) {
+        showToast("لأسباب أمنية، غيّر كلمة مرور حسابك من الإعدادات.", true);
+        return;
+      }
+      openDialog(`
+        <div class="dialog-head"><div><h2 id="dialogTitle">إعادة تعيين كلمة المرور</h2><p>سيُطلب من الموظف استخدام كلمة المرور الجديدة عند تسجيل الدخول القادم.</p></div><button class="dialog-close" type="button" data-action="close-dialog" aria-label="إغلاق">×</button></div>
+        <form id="accountPasswordForm" class="form-grid" data-email="${escapeHtml(account.email)}">
+          <div class="field full"><label for="resetAccountPassword">كلمة مرور جديدة لـ ${escapeHtml(account.name)}</label><input id="resetAccountPassword" class="field-control" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></div>
+          <div class="form-help full">يجب ألا تقل كلمة المرور عن 12 حرفًا. أرسلها للموظف عبر قناة آمنة.</div>
+          <div class="dialog-actions full"><button class="btn btn-secondary" type="button" data-action="close-dialog">إلغاء</button><button id="resetAccountPasswordButton" class="btn btn-primary" type="submit">حفظ كلمة المرور</button></div>
+        </form>`);
+    }
+
+    async function submitAccountPassword(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = document.getElementById("resetAccountPasswordButton");
+      button.disabled = true;
+      try {
+        await api(`/accounts/${encodeURIComponent(form.dataset.email)}/password`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: new FormData(form).get("password") })
+        });
+        closeDialog();
+        showToast("تم تحديث كلمة المرور. أبلغ صاحب الحساب بها بطريقة آمنة.");
+      } catch (error) {
+        showToast(error.message, true);
+        button.disabled = false;
+      }
+    }
+
+    async function submitPasswordChange(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const values = new FormData(form);
+      const currentPassword = String(values.get("current_password") || "");
+      const newPassword = String(values.get("new_password") || "");
+      const confirmPassword = String(values.get("confirm_password") || "");
+      if (newPassword.length < 12) {
+        showToast("كلمة المرور الجديدة يجب ألا تقل عن 12 حرفًا.", true);
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        showToast("تأكيد كلمة المرور غير مطابق.", true);
+        return;
+      }
+      const button = document.getElementById("changePasswordButton");
+      button.disabled = true;
+      try {
+        await api("/profile/password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ current_password: currentPassword, new_password: newPassword })
+        });
+        form.reset();
+        showLogin();
+        const loginError = document.getElementById("loginError");
+        loginError.textContent = translateText("تم تغيير كلمة المرور. سجّل الدخول باستخدام كلمة المرور الجديدة.");
+        loginError.classList.add("success");
+      } catch (error) {
+        showToast(error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"></use></svg>`;
+    let toastTimer;
+
+    function escapeHtml(value = "") {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    async function api(path, options = {}) {
+      let response;
+      try {
+        response = await fetch(path, {
+          credentials: "same-origin",
+          ...options,
+          headers: { ...(options.headers || {}) }
+        });
+      } catch (_) {
+        throw new Error("تعذر الوصول إلى الخادم. شغّل FastAPI وافتح الموقع من http://127.0.0.1:8000");
+      }
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 401 && path !== "/login" && path !== "/session") {
+        showLogin();
+      }
+      if (!response.ok) {
+        throw new Error(data.detail || data.message || "تعذر تنفيذ الطلب، حاول مرة أخرى.");
+      }
+      return data;
+    }
+
+    function showLogin() {
+      state.user = null;
+      document.getElementById("appShell").hidden = true;
+      document.getElementById("loginScreen").hidden = false;
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("loginLanguageLabel").textContent = language === "ar" ? "EN" : "ع";
+      translateDocument();
+    }
+
+    function showApp(user) {
+      state.user = typeof user === "string" ? { email: user, name: user, role: "specialist" } : user;
+      document.getElementById("loginScreen").hidden = true;
+      const appShell = document.getElementById("appShell");
+      appShell.hidden = false;
+      appShell.classList.remove("app-entering");
+      requestAnimationFrame(() => appShell.classList.add("app-entering"));
+      setTimeout(() => appShell.classList.remove("app-entering"), 700);
+      const displayName = state.user.name || state.user.email.split("@")[0] || "المختص";
+      document.getElementById("profileName").textContent = displayName;
+      document.getElementById("profileAvatar").textContent = displayName.trim().charAt(0).toUpperCase() || "م";
+      document.getElementById("accountsNav").hidden = state.user.role !== "admin";
+      document.getElementById("addStudentButton").hidden = state.user.role !== "admin";
+      document.getElementById("profileRole").textContent = state.user.role === "admin"
+        ? "مالك النظام"
+        : state.user.role === "principal" ? "مدير المدرسة" : "أخصائي شؤون الطلاب";
+      document.getElementById("settingsTheme").value = document.documentElement.dataset.theme || "light";
+      document.getElementById("settingsLanguage").value = language;
+      document.getElementById("languageButtonLabel").textContent = language === "ar" ? "EN" : "ع";
+      document.getElementById("loginLanguageLabel").textContent = language === "ar" ? "EN" : "ع";
+      translateDocument();
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById("toast");
+      toast.textContent = translateText(message);
+      toast.classList.toggle("error", isError);
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3300);
+    }
+
+    function setTheme(theme) {
+      if (theme !== "light" && theme !== "dark") theme = "light";
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem("school-theme", theme); } catch (_) {}
+      document.querySelector("#themeIcon use").setAttribute("href", theme === "dark" ? "#icon-sun" : "#icon-moon");
+      const themeSelect = document.getElementById("settingsTheme");
+      if (themeSelect) themeSelect.value = theme;
+      if (state.students.length) renderViolationChart();
+    }
+
+    function setLanguage(nextLanguage) {
+      if (nextLanguage !== "ar" && nextLanguage !== "en") return;
+      try { localStorage.setItem("school-language", nextLanguage); }
+      catch (_) { showToast("تعذر حفظ إعداد اللغة على هذا الجهاز.", true); }
+      window.location.reload();
+    }
+
+    function updateDate() {
+      const now = new Date();
+      document.getElementById("todayDate").textContent = new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long" }).format(now);
+      document.getElementById("todayDay").textContent = new Intl.DateTimeFormat(locale(), { weekday: "long", year: "numeric" }).format(now);
+      document.getElementById("currentYear").textContent = now.getFullYear();
+    }
+
+    function setView(view) {
+      if (view === "accounts" && state.user?.role !== "admin") {
+        showToast("هذه الصفحة مخصصة لمالك النظام.", true);
+        return;
+      }
+      if (view !== "student-profile" && window.location.hash.startsWith("#/students/")) {
+        history.replaceState({ view }, "", window.location.pathname + window.location.search);
+      }
+      state.currentView = view;
+      const names = { overview: "نظرة عامة", students: "الطلاب", classes: "الفصول الدراسية", reports: "التقارير", accounts: "إدارة الحسابات", settings: "الإعدادات", "student-profile": "ملف الطالب" };
+      const subtitles = {
+        overview: "متابعة يومية لشؤون الطلاب والمخالفات",
+        students: "دليل الطلاب وسجلات المتابعة",
+        classes: "عرض الفصول والطلاب المسجلين بها",
+        reports: "تصدير سجل المخالفات حسب الفترة والفصل والدرجة",
+        accounts: "إنشاء حسابات المختصين وإدارة الوصول",
+        settings: "إعدادات اللغة والمظهر وكلمة المرور",
+        "student-profile": state.profileStudent
+          ? `السجل الدراسي للطالب ${state.profileStudent.name}`
+          : "بيانات الطالب وسجل المتابعة"
+      };
+      document.querySelectorAll("[data-view-panel]").forEach(panel => {
+        panel.hidden = panel.dataset.viewPanel !== view;
+        panel.classList.remove("view-enter");
+      });
+      const activePanel = document.querySelector(`[data-view-panel="${view}"]`);
+      if (activePanel) {
+        requestAnimationFrame(() => requestAnimationFrame(() => activePanel.classList.add("view-enter")));
+      }
+      document.querySelectorAll("[data-nav]").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.nav === view || (view === "student-profile" && button.dataset.nav === "students")
+        );
+      });
+      document.getElementById("pageTitle").textContent = names[view];
+      document.getElementById("pageSubtitle").textContent = subtitles[view];
+      document.body.classList.remove("sidebar-open");
+      if (view === "accounts") loadAccounts();
+      translateDocument();
+    }
+
+    function getStudentClass(student) {
+      return String(student.class_id ?? "");
+    }
+
+    function getStudentName(student) {
+      return String(student.name || "طالب بدون اسم");
+    }
+
+    function studentInitials(name) {
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      return parts.slice(0, 2).map(part => part[0]).join("") || "ط";
+    }
+
+    function studentPhotoSource(value) {
+      if (typeof value !== "string" || !value.trim()) return "";
+      const source = value.trim();
+      if (/^data:image\/(?:png|jpe?g|gif|webp);base64,[a-z0-9+/=]+$/i.test(source)) return source;
+      if (/^iVBORw0KGgo[a-z0-9+/=]+$/i.test(source)) return `data:image/png;base64,${source}`;
+      if (/^\/9j\/[a-z0-9+/=]+$/i.test(source)) return `data:image/jpeg;base64,${source}`;
+      if (/^R0lGOD[a-z0-9+/=]+$/i.test(source)) return `data:image/gif;base64,${source}`;
+      if (/^UklGR[a-z0-9+/=]+$/i.test(source)) return `data:image/webp;base64,${source}`;
+      try {
+        const url = new URL(source, window.location.origin);
+        if (url.protocol === "https:" || (url.protocol === "http:" && url.origin === window.location.origin)) {
+          return url.href;
+        }
+      } catch (_) {}
+      return "";
+    }
+
+    function studentAvatar(student, name) {
+      const source = studentPhotoSource(student.image_);
+      const photo = source ? `<img class="student-photo" src="${escapeHtml(source)}" alt="" loading="lazy">` : "";
+      return `<div class="avatar">${escapeHtml(studentInitials(name))}${photo}</div>`;
+    }
+
+    function getFilteredStudents() {
+      const query = state.searchText.trim().toLocaleLowerCase();
+      return state.students.filter(student => {
+        const matchesClass = !state.classFilter || getStudentClass(student) === state.classFilter;
+        const matchesSearch = !query ||
+          getStudentName(student).toLocaleLowerCase().includes(query) ||
+          String(student.student_id).includes(query);
+        return matchesClass && matchesSearch;
+      });
+    }
+
+    function studentActions(student) {
+      const studentId = Number(student.student_id);
+      const adminActions = state.user?.role === "admin" ? `
+        <button class="btn btn-secondary btn-small" type="button" data-action="edit-student" data-id="${studentId}">تعديل</button>
+        <button class="btn btn-secondary btn-small" type="button" data-action="delete-student" data-id="${studentId}">حذف</button>` : "";
+      return `<div class="row-actions">
+        <button class="btn btn-secondary btn-small" type="button" data-action="details" data-id="${studentId}">${icon("eye")}السجل</button>
+        <button class="btn btn-soft btn-small" type="button" data-action="add-violation" data-id="${studentId}">${icon("plus")}مخالفة</button>
+        ${adminActions}
+      </div>`;
+    }
+
+    function renderStudentList(targetId, students, compact = false) {
+      const target = document.getElementById(targetId);
+      if (!students.length) {
+        target.innerHTML = `<div class="empty-state">لا يوجد طلاب مطابقون للعرض.<br>جرّب تغيير البحث أو اختيار فصل آخر.</div>`;
+        translateDocument(target);
+        return;
+      }
+      const visibleStudents = compact ? students : students.slice(0, state.studentLimit);
+      const useCards = compact || window.matchMedia("(max-width: 600px)").matches;
+      const rows = useCards ? "" : visibleStudents.map(student => {
+        const name = getStudentName(student);
+        const className = student.class_name || `فصل ${student.class_id ?? "—"}`;
+        const levels = [student.level_1_count, student.level_2_count, student.level_3_count, student.level_4_count].map(value => Number(value || 0));
+        return `<tr>
+          <td><div class="student-cell">${studentAvatar(student, name)}<div><button class="student-open-button" type="button" data-action="details" data-id="${Number(student.student_id)}">${escapeHtml(name)}</button><small>رقم الطالب: ${escapeHtml(student.student_id ?? "—")}</small></div></div></td>
+          <td><span class="class-badge">${escapeHtml(className)}</span></td>
+          <td>${escapeHtml(student.ssin ?? "—")}</td>
+          <td><div class="level-counts"><span class="level-pill">${levels[0]}</span><span class="level-pill">${levels[1]}</span><span class="level-pill ${levels[2] ? "high" : ""}">${levels[2]}</span><span class="level-pill ${levels[3] ? "high" : ""}">${levels[3]}</span></div></td>
+          <td>${studentActions(student)}</td>
+        </tr>`;
+      }).join("");
+      const table = useCards ? "" : `<div class="table-wrap"><table class="student-table"><thead><tr><th>الطالب</th><th>الفصل</th><th>الرقم القومي</th><th>المخالفات (١ / ٢ / ٣ / ٤)</th><th>الإجراءات</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      const cards = !useCards ? "" : `<div class="mobile-students${compact ? " compact-preview" : ""}">${visibleStudents.map(student => {
+        const name = getStudentName(student);
+        const className = student.class_name || `فصل ${student.class_id ?? "—"}`;
+        const levels = [student.level_1_count, student.level_2_count, student.level_3_count, student.level_4_count].map(value => Number(value || 0));
+        return `<article class="mobile-student-card student-card" tabindex="0" role="button" data-action="details" data-id="${Number(student.student_id)}" aria-label="فتح ملف ${escapeHtml(name)}">
+          <div class="mobile-student-top"><div class="student-cell">${studentAvatar(student, name)}<div><strong>${escapeHtml(name)}</strong><small>رقم الطالب: ${escapeHtml(student.student_id ?? "—")}</small></div></div><span class="class-badge">${escapeHtml(className)}</span></div>
+          <div class="mobile-student-meta"><span class="student-meta-label">المخالفات</span><div class="level-counts"><span class="level-pill">${levels[0]}</span><span class="level-pill">${levels[1]}</span><span class="level-pill ${levels[2] ? "high" : ""}">${levels[2]}</span><span class="level-pill ${levels[3] ? "high" : ""}">${levels[3]}</span></div></div>
+          <div class="mobile-student-actions">${studentActions(student)}</div>
+        </article>`;
+      }).join("")}</div>`;
+      const remaining = compact ? 0 : Math.max(0, students.length - visibleStudents.length);
+      const loadMore = remaining ? `<div class="load-more-wrap"><button class="btn btn-secondary btn-load-more" type="button" data-action="load-more-students">عرض ${Math.min(remaining, 30)} طالب إضافي</button></div>` : "";
+      target.innerHTML = compact ? cards : table + cards + loadMore;
+      translateDocument(target);
+    }
+
+    function renderClasses() {
+      const counts = new Map();
+      state.students.forEach(student => {
+        const id = getStudentClass(student);
+        counts.set(id, (counts.get(id) || 0) + 1);
+      });
+      const classes = state.classes;
+      document.getElementById("totalClasses").textContent = classes.length;
+      document.getElementById("catalogClassCount").textContent = `${classes.length} فصل`;
+      const quickGrid = document.getElementById("classQuickGrid");
+      const catalog = document.getElementById("classCatalog");
+      if (!classes.length) {
+        const empty = `<div class="empty-state">لا توجد فصول مسجلة في قاعدة البيانات.</div>`;
+        quickGrid.innerHTML = empty;
+        catalog.innerHTML = empty;
+      } else {
+        quickGrid.innerHTML = classes.slice(0, 4).map(item => `
+          <button class="class-card" type="button" data-action="filter-class" data-id="${Number(item.class_id)}">
+            <span class="stat-icon">${icon("grid")}</span><span class="class-card-copy"><strong>${escapeHtml(item.class_name)}</strong><span>${counts.get(String(item.class_id)) || 0} طالب</span></span>${icon("chevron")}
+          </button>`).join("");
+        catalog.innerHTML = classes.map(item => `
+          <article class="catalog-card">
+            <div class="catalog-card-head"><span class="stat-icon">${icon("grid")}</span><span class="class-badge">${counts.get(String(item.class_id)) || 0} طالب</span></div>
+            <h3 style="margin-top:16px">${escapeHtml(item.class_name)}</h3>
+            <p>الفصل الدراسي · رقم ${escapeHtml(item.class_id)}</p>
+            <button class="btn btn-secondary btn-small" type="button" data-action="filter-class" data-id="${Number(item.class_id)}">عرض طلاب الفصل ${icon("chevron")}</button>
+          </article>`).join("");
+      }
+      const filter = document.getElementById("classFilter");
+      const current = filter.value;
+      filter.innerHTML = `<option value="">كل الفصول</option>` + classes.map(item =>
+        `<option value="${escapeHtml(item.class_id)}">${escapeHtml(item.class_name)}</option>`
+      ).join("");
+      filter.value = classes.some(item => String(item.class_id) === current) ? current : "";
+      const reportFilter = document.getElementById("reportClass");
+      const reportCurrent = reportFilter.value;
+      reportFilter.innerHTML = `<option value="">كل الفصول</option>` + classes.map(item =>
+        `<option value="${escapeHtml(item.class_id)}">${escapeHtml(item.class_name)}</option>`
+      ).join("");
+      reportFilter.value = classes.some(item => String(item.class_id) === reportCurrent) ? reportCurrent : "";
+      translateDocument(document.getElementById("classQuickGrid"));
+      translateDocument(document.getElementById("classCatalog"));
+      translateDocument(filter);
+      translateDocument(reportFilter);
+    }
+
+    function renderStats() {
+      document.getElementById("totalStudents").textContent = state.students.length;
+      const firstLevel = state.students.reduce((total, student) => total + Number(student.level_1_count || 0), 0);
+      const allViolations = state.students.reduce((total, student) =>
+        total + Number(student.level_1_count || 0) + Number(student.level_2_count || 0) +
+          Number(student.level_3_count || 0) + Number(student.level_4_count || 0), 0);
+      document.getElementById("levelOne").textContent = firstLevel;
+      document.getElementById("totalViolations").textContent = allViolations;
+      renderViolationChart();
+    }
+
+    function renderViolationChart() {
+      const counts = [1, 2, 3, 4].map(level =>
+        state.students.reduce((total, student) => total + Number(student[`level_${level}_count`] || 0), 0)
+      );
+      const labels = language === "en"
+        ? ["Level one", "Level two", "Level three", "Level four"]
+        : ["الدرجة الأولى", "الدرجة الثانية", "الدرجة الثالثة", "الدرجة الرابعة"];
+      const colors = ["--level-one", "--level-two", "--level-three", "--level-four"]
+        .map(token => getComputedStyle(document.documentElement).getPropertyValue(token).trim());
+      const max = Math.max(1, ...counts);
+      const chart = document.getElementById("violationChart");
+      if (!chart) return;
+      chart.innerHTML = labels.map((label, index) => `
+        <div class="chart-bar-row">
+          <span>${label}</span>
+          <span class="chart-bar-track"><span class="chart-bar-fill" style="--bar-color:${colors[index]};width:${Math.round(counts[index] / max * 100)}%"></span></span>
+          <strong class="chart-bar-value">${counts[index].toLocaleString(locale())}</strong>
+        </div>`).join("");
+    }
+
+    function renderDirectory() {
+      const students = getFilteredStudents();
+      document.getElementById("studentCountLabel").textContent = language === "en"
+        ? `${students.length.toLocaleString(locale())} ${students.length === 1 ? "student" : "students"}`
+        : `${students.length.toLocaleString(locale())} طالب`;
+      renderStudentList("studentDirectory", students);
+      renderStudentList("overviewStudents", state.students.slice(0, 5), true);
+    }
+
+    async function loadData() {
+      const alert = document.getElementById("dataAlert");
+      alert.hidden = true;
+      document.getElementById("connectionStatus").textContent = "جاري تحديث البيانات";
+      try {
+        const [studentsData, classesData, typesData] = await Promise.all([
+          api("/students/"),
+          api("/classes"),
+          api("/violation-types")
+        ]);
+        state.students = studentsData.students || [];
+        state.classes = classesData.classes || [];
+        state.violationTypes = typesData.violation_types || [];
+        renderStats();
+        renderClasses();
+        renderDirectory();
+        document.getElementById("connectionStatus").textContent = "البيانات محدثة";
+        translateDocument();
+      } catch (error) {
+        document.getElementById("connectionStatus").textContent = "تعذّر تحديث البيانات";
+        document.getElementById("dataAlertText").textContent = error.message;
+        alert.hidden = false;
+        translateDocument(alert);
+      }
+    }
+
+    function openDialog(content) {
+      const backdrop = document.getElementById("dialogBackdrop");
+      document.getElementById("dialogContent").innerHTML = content;
+      translateDocument(document.getElementById("dialogContent"));
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      const firstField = backdrop.querySelector("input, select, textarea, button");
+      if (firstField) firstField.focus();
+    }
+
+    function closeDialog() {
+      const backdrop = document.getElementById("dialogBackdrop");
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function openStudentForm(studentId = null) {
+      if (state.user?.role !== "admin") {
+        showToast("إدارة بيانات الطلاب مخصصة لمالك النظام.", true);
+        return;
+      }
+      const student = studentId === null
+        ? null
+        : state.students.find(item => Number(item.student_id) === Number(studentId));
+      if (studentId !== null && !student) {
+        showToast("تعذر العثور على بيانات الطالب.", true);
+        return;
+      }
+      const classOptions = state.classes.map(item =>
+        `<option value="${Number(item.class_id)}" ${String(item.class_id) === String(student?.class_id ?? "") ? "selected" : ""}>${escapeHtml(item.class_name)}</option>`
+      ).join("");
+      openDialog(`
+        <div class="dialog-head"><div><h2 id="dialogTitle">${student ? "تعديل بيانات الطالب" : "إضافة طالب جديد"}</h2><p>أدخل بيانات الطالب الأساسية.</p></div><button class="dialog-close" type="button" data-action="close-dialog" aria-label="إغلاق">×</button></div>
+        <form id="studentForm" class="form-grid" data-id="${student ? Number(student.student_id) : ""}">
+          <div class="field full"><label for="studentName">اسم الطالب</label><input id="studentName" class="field-control" name="name" maxlength="100" value="${escapeHtml(student?.name || "")}" required></div>
+          <div class="field"><label for="studentClass">الفصل</label><select id="studentClass" class="field-control" name="class_id" required><option value="">اختر الفصل</option>${classOptions}</select></div>
+          <div class="field"><label for="studentSsin">الرقم القومي (اختياري)</label><input id="studentSsin" class="field-control" name="ssin" inputmode="numeric" value="${escapeHtml(student?.ssin ?? "")}"></div>
+          <div class="field full"><label for="studentImage">رابط الصورة (اختياري)</label><input id="studentImage" class="field-control" name="image_url" maxlength="200" value="${escapeHtml(student?.image_ || "")}" placeholder="/assets/students/photo.jpg أو رابط HTTPS"></div>
+          <div class="dialog-actions full"><button class="btn btn-secondary" type="button" data-action="close-dialog">إلغاء</button><button id="saveStudentButton" class="btn btn-primary" type="submit">${icon("check")}حفظ البيانات</button></div>
+        </form>`);
+    }
+
+    async function submitStudent(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const formData = new FormData(form);
+      const studentId = form.dataset.id;
+      const ssin = String(formData.get("ssin") || "").trim();
+      const payload = {
+        name: String(formData.get("name") || "").trim(),
+        class_id: Number(formData.get("class_id")),
+        ssin: ssin ? Number(ssin) : null,
+        image_url: String(formData.get("image_url") || "").trim() || null
+      };
+      const button = document.getElementById("saveStudentButton");
+      button.disabled = true;
+      try {
+        await api(studentId ? `/students/${studentId}` : "/students/", {
+          method: studentId ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        closeDialog();
+        showToast(studentId ? "تم تحديث بيانات الطالب." : "تمت إضافة الطالب.");
+        await loadData();
+        if (state.currentView === "student-profile" && studentId) {
+          await openStudentDetails(studentId, false);
+        }
+      } catch (error) {
+        showToast(error.message, true);
+        button.disabled = false;
+      }
+    }
+
+    async function removeStudent(studentId) {
+      const student = state.students.find(item => Number(item.student_id) === Number(studentId));
+      if (!student || !window.confirm(`هل تريد حذف الطالب ${student.name}؟ سيُحذف سجل مخالفاته أيضًا.`)) return;
+      try {
+        await api(`/students/${studentId}`, { method: "DELETE" });
+        showToast("تم حذف الطالب وسجل مخالفاته.");
+        await loadData();
+        if (state.profileStudent && Number(state.profileStudent.student_id) === Number(studentId)) {
+          backToStudents();
+        }
+      } catch (error) {
+        showToast(error.message, true);
+      }
+    }
+
+    async function loadAccounts() {
+      if (state.user?.role !== "admin") return;
+      const target = document.getElementById("accountList");
+      target.innerHTML = `<div class="loading-state">جارٍ تحميل الحسابات...</div>`;
+      try {
+        const data = await api("/accounts/");
+        state.accounts = data.accounts || [];
+        target.innerHTML = state.accounts.length ? state.accounts.map(account => `
+          <article class="account-row">
+            <div><strong>${escapeHtml(account.name)}</strong><small>${escapeHtml(account.email)} · ${account.role === "admin" ? "مالك النظام" : account.role === "principal" ? "مدير المدرسة" : "أخصائي"}</small></div>
+            <div class="account-row-actions">
+              ${account.email.toLowerCase() === state.user.email.toLowerCase()
+                ? `<span class="class-badge">حسابك</span>`
+                : `<button class="btn btn-secondary btn-small" type="button" data-action="reset-account-password" data-email="${escapeHtml(account.email)}">تغيير كلمة المرور</button><button class="btn btn-secondary btn-small" type="button" data-action="delete-account" data-email="${escapeHtml(account.email)}">حذف</button>`}
+            </div>
+          </article>`).join("") : `<div class="empty-state">لا توجد حسابات مسجلة.</div>`;
+        translateDocument(target);
+      } catch (error) {
+        target.innerHTML = `<div class="empty-state">${escapeHtml(error.message)}</div>`;
+      }
+    }
+
+    function openAccountForm() {
+      if (state.user?.role !== "admin") {
+        showToast("إنشاء الحسابات مخصص لمالك النظام.", true);
+        return;
+      }
+      openDialog(`
+        <div class="dialog-head"><div><h2 id="dialogTitle">إضافة حساب جديد</h2><p>كلمة المرور تُحفظ مشفرة ولا يمكن عرضها لاحقًا.</p></div><button class="dialog-close" type="button" data-action="close-dialog" aria-label="إغلاق">×</button></div>
+        <form id="accountForm" class="form-grid">
+          <div class="field full"><label for="accountName">اسم الموظف</label><input id="accountName" class="field-control" name="name" maxlength="200" required></div>
+          <div class="field full"><label for="accountEmail">البريد الإلكتروني</label><input id="accountEmail" class="field-control" name="email" type="email" maxlength="254" required></div>
+          <div class="field full"><label for="accountPassword">كلمة مرور مؤقتة (12 حرفًا على الأقل)</label><input id="accountPassword" class="field-control" name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></div>
+          <div class="form-help full">سلّم كلمة المرور للموظف بطريقة آمنة. لا تُعرض أو تُرسل عبر النظام بعد حفظ الحساب.</div>
+          <div class="dialog-actions full"><button class="btn btn-secondary" type="button" data-action="close-dialog">إلغاء</button><button id="saveAccountButton" class="btn btn-primary" type="submit">${icon("check")}إنشاء الحساب</button></div>
+        </form>`);
+    }
+
+    async function submitAccount(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const formData = new FormData(form);
+      const button = document.getElementById("saveAccountButton");
+      button.disabled = true;
+      try {
+        await api("/accounts/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: String(formData.get("name") || "").trim(),
+            email: String(formData.get("email") || "").trim(),
+            password: String(formData.get("password") || "")
+          })
+        });
+        closeDialog();
+        showToast("تم إنشاء الحساب.");
+        await loadAccounts();
+      } catch (error) {
+        showToast(error.message, true);
+        button.disabled = false;
+      }
+    }
+
+    async function removeAccount(email) {
+      if (!window.confirm(`هل تريد حذف حساب ${email}؟`)) return;
+      try {
+        await api(`/accounts/${encodeURIComponent(email)}`, { method: "DELETE" });
+        showToast("تم حذف الحساب.");
+        await loadAccounts();
+      } catch (error) {
+        showToast(error.message, true);
+      }
+    }
+
+    async function exportReport(event, options = {}) {
+      if (event) event.preventDefault();
+      const params = new URLSearchParams();
+      const start = document.getElementById("reportStart").value;
+      const end = document.getElementById("reportEnd").value;
+      const level = document.getElementById("reportLevel").value;
+      const classId = document.getElementById("reportClass").value;
+      const studentId = options.studentId ? Number(options.studentId) : null;
+      if (!studentId && start) params.set("start_date", start);
+      if (!studentId && end) params.set("end_date", end);
+      if (!studentId && level) params.set("level", level);
+      if (!studentId && classId) params.set("class_id", classId);
+      if (studentId) params.set("student_id", String(studentId));
+      const button = options.button || document.getElementById("exportReportButton");
+      button.disabled = true;
+      try {
+        const response = await fetch(`/reports/violations.xlsx?${params}`, { credentials: "same-origin" });
+        if (!response.ok) {
+          const error = await response.json().catch(() => ({}));
+          throw new Error(error.detail || "تعذر إنشاء ملف التقرير.");
+        }
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = studentId ? `student-${studentId}-violations.xlsx` : "violations-report.xlsx";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("تم تنزيل تقرير Excel.");
+      } catch (error) {
+        showToast(error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function renderStudentProfile(student) {
+      state.profileStudent = student;
+      const levels = [1, 2, 3, 4].map(level => Number(student[`level_${level}_count`] || 0));
+      const violations = Array.isArray(student.violations) ? student.violations : [];
+      const levelLabels = ["الأولى", "الثانية", "الثالثة", "الرابعة"];
+      const levelTokens = ["--level-one", "--level-two", "--level-three", "--level-four"];
+      const violationMarkup = violations.length ? violations.map(item => {
+        const level = Math.min(4, Math.max(1, Number(item.violation_level) || 1));
+        const searchText = [
+          item.violation_id, item.violation_name, item.violation_description, item.penalty, item.teacher_name
+        ].filter(Boolean).join(" ").toLocaleLowerCase();
+        const timestamp = item.violation_date
+          ? new Date(item.violation_date).toLocaleString(locale(), { dateStyle: "medium", timeStyle: "short" })
+          : "—";
+        return `
+          <article class="violation-entry" role="listitem" data-level="${level}" data-search="${escapeHtml(searchText)}" style="--incident-color:var(${levelTokens[level - 1]})">
+            <div class="violation-entry-head">
+              <div class="violation-meta">
+                <span class="violation-id">رقم السجل <strong>#${escapeHtml(item.violation_id)}</strong></span>
+                <span class="violation-level-badge">الدرجة ${level}</span>
+              </div>
+              <time>${escapeHtml(timestamp)}</time>
+            </div>
+            <strong class="violation-title">${escapeHtml(item.violation_name || `مخالفة رقم ${item.violation_id}`)}</strong>
+            <p class="violation-description">${escapeHtml(item.violation_description || "لا يوجد وصف إضافي.")}</p>
+            <div class="violation-details">
+              <span>الإجراء <strong>${escapeHtml(item.penalty || "غير محدد")}</strong></span>
+              <span>المسؤول <strong>${escapeHtml(item.teacher_name || "—")}</strong></span>
+            </div>
+            <div class="profile-actions">
+              <button class="btn btn-secondary btn-small" type="button" data-action="delete-violation" data-student-id="${Number(student.student_id)}" data-id="${Number(item.violation_id)}">حذف المخالفة</button>
+            </div>
+          </article>`;
+      }).join("") : `<div class="empty-state">لا توجد مخالفات مسجلة على هذا الطالب حتى الآن.</div>`;
+      const adminActions = state.user?.role === "admin"
+        ? `<button class="btn btn-secondary btn-small" type="button" data-action="edit-student" data-id="${Number(student.student_id)}">تعديل بيانات الطالب</button>`
+        : "";
+
+      document.getElementById("studentProfileContent").innerHTML = `
+        <section class="profile-hero">
+          <button class="profile-back" type="button" data-action="back-to-students">${icon("chevron")}العودة إلى الطلاب</button>
+          <div class="profile-main">
+            ${studentAvatar(student, student.name)}
+            <div>
+              <h2>${escapeHtml(student.name)}</h2>
+              <span class="student-code"><span>رمز الطالب</span><strong>${escapeHtml(student.student_id)}</strong></span>
+              <p>${escapeHtml(student.class_name || `فصل ${student.class_id ?? "—"}`)}</p>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button class="btn btn-primary btn-small" type="button" data-action="add-violation" data-id="${Number(student.student_id)}">${icon("plus")}تسجيل مخالفة</button>
+            <button class="btn btn-secondary btn-small" type="button" data-action="export-student-report" data-id="${Number(student.student_id)}">${icon("file")}تصدير ملف الطالب</button>
+            ${adminActions}
+          </div>
+        </section>
+        <div class="profile-section-head">
+          <div><h3>ملخص الطالب</h3><p>متابعة المخالفات المسجلة في ملف الطالب</p></div>
+          <span class="class-badge">${violations.length.toLocaleString(locale())} مخالفة</span>
+        </div>
+        <div class="profile-stats">
+          ${levels.map((count, index) => `
+            <article class="profile-stat">
+              <span class="level-indicator" style="--level-color:var(${levelTokens[index]})">الدرجة ${levelLabels[index]}</span>
+              <strong>${count.toLocaleString(locale())}</strong>
+            </article>`).join("")}
+        </div>
+        <section>
+          <div class="profile-section-head">
+            <div><h3>السجل التفصيلي</h3><p>الأحدث أولًا · تعرض الملاحظات والإجراءات المسجلة</p></div>
+          </div>
+          ${violations.length ? `
+            <div class="profile-tools">
+              <label class="search-control"><svg class="icon"><use href="#icon-search"/></svg><input id="profileViolationSearch" class="field-control" type="search" placeholder="بحث في سجل المخالفات" autocomplete="off"></label>
+              <select id="profileViolationLevel" class="field-control" aria-label="تصفية حسب الدرجة">
+                <option value="">كل الدرجات</option>
+                ${levelLabels.map((label, index) => `<option value="${index + 1}">الدرجة ${label}</option>`).join("")}
+              </select>
+              <span id="profileViolationCount" class="profile-results"></span>
+            </div>` : ""}
+          <div id="profileHistory" class="profile-history" role="list">${violationMarkup}</div>
+          <div id="profileNoMatches" class="empty-state" hidden>لا توجد مخالفات تطابق البحث.</div>
+        </section>`;
+      filterProfileViolations();
+      document.getElementById("pageSubtitle").textContent = `السجل الدراسي للطالب ${student.name}`;
+      translateDocument(document.getElementById("studentProfileContent"));
+      translateDocument(document.getElementById("pageSubtitle"));
+    }
+
+    function filterProfileViolations() {
+      const records = [...document.querySelectorAll("#profileHistory .violation-entry")];
+      if (!records.length) return;
+      const query = document.getElementById("profileViolationSearch").value.trim().toLocaleLowerCase();
+      const level = document.getElementById("profileViolationLevel").value;
+      let visible = 0;
+      records.forEach(record => {
+        const matches = (!query || record.dataset.search.includes(query)) &&
+          (!level || record.dataset.level === level);
+        record.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      document.getElementById("profileViolationCount").textContent = language === "en"
+        ? `${visible} of ${records.length} violations`
+        : `المعروض ${visible} من ${records.length} مخالفة`;
+      document.getElementById("profileNoMatches").hidden = visible !== 0;
+    }
+
+    async function openStudentDetails(studentId, pushHistory = true) {
+      const numericId = Number(studentId);
+      if (!Number.isInteger(numericId) || numericId < 1) {
+        showToast("رابط ملف الطالب غير صالح.", true);
+        return;
+      }
+      setView("student-profile");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.getElementById("studentProfileContent").innerHTML =
+        `<div class="loading-state">جارٍ تحميل ملف الطالب وسجل المتابعة...</div>`;
+      if (pushHistory) {
+        history.pushState({ view: "student-profile", studentId: numericId }, "", `#/students/${numericId}`);
+      }
+      try {
+        const data = await api(`/students/${numericId}`);
+        renderStudentProfile(data.student);
+      } catch (error) {
+        state.profileStudent = null;
+        if (pushHistory) history.replaceState({ view: "students" }, "", window.location.pathname + window.location.search);
+        setView("students");
+        showToast(error.message, true);
+      }
+    }
+
+    function backToStudents() {
+      history.pushState({ view: "students" }, "", window.location.pathname + window.location.search);
+      state.profileStudent = null;
+      setView("students");
+      renderDirectory();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openViolationForm(studentId = "") {
+      const students = state.students;
+      const studentOptions = students.map(student =>
+        `<option value="${Number(student.student_id)}" ${String(student.student_id) === String(studentId) ? "selected" : ""}>${escapeHtml(student.name)} · ${escapeHtml(student.class_name || "بدون فصل")}</option>`
+      ).join("");
+      const typeOptions = state.violationTypes.map(type =>
+        `<option value="${Number(type.violation_id)}">${escapeHtml(type.v_name)} · الدرجة ${escapeHtml(type.violation_level)}</option>`
+      ).join("");
+      if (!students.length) {
+        showToast("لا توجد بيانات طلاب. حدّث القائمة أو تحقق من اتصال قاعدة البيانات.", true);
+        return;
+      }
+      if (!state.violationTypes.length) {
+        showToast("لا توجد أنواع مخالفات معرفة في قاعدة البيانات.", true);
+        return;
+      }
+      openDialog(`
+        <div class="dialog-head"><div><h2 id="dialogTitle">تسجيل مخالفة جديدة</h2><p>أدخل بيانات الحالة لحفظها في سجل الطالب.</p></div><button class="dialog-close" type="button" data-action="close-dialog" aria-label="إغلاق">×</button></div>
+        <form id="violationForm" class="form-grid">
+          <div class="field full"><label for="violationStudent">الطالب</label><select class="field-control" id="violationStudent" name="student_id" required><option value="">اختر الطالب</option>${studentOptions}</select></div>
+          <div class="field full"><label for="violationType">نوع المخالفة</label><select class="field-control" id="violationType" name="violations_id" required><option value="">اختر نوع المخالفة</option>${typeOptions}</select></div>
+          <div class="field full"><label for="violationDate">تاريخ ووقت الواقعة</label><input class="field-control" id="violationDate" name="violation_date" type="datetime-local" required></div>
+          <div class="field"><label for="teacherName">اسم المسؤول عن التسجيل</label><input class="field-control" id="teacherName" name="teacher_name" type="text" maxlength="100" placeholder="اسم الأخصائي أو المعلم"></div>
+          <div class="field"><label for="penalty">الإجراء المتخذ</label><input class="field-control" id="penalty" name="penalty" type="text" maxlength="100" placeholder="تنبيه، استدعاء ولي أمر..."></div>
+          <div class="field full"><label for="violationDescription">تفاصيل الواقعة</label><textarea class="field-control" id="violationDescription" name="violation_description" maxlength="250" placeholder="اكتب وصفًا مختصرًا وواضحًا للمخالفة"></textarea></div>
+          <div class="dialog-actions full"><button class="btn btn-secondary" type="button" data-action="close-dialog">إلغاء</button><button id="saveViolationButton" class="btn btn-primary" type="submit">${icon("check")}حفظ المخالفة</button></div>
+        </form>`);
+      const dateInput = document.getElementById("violationDate");
+      const now = new Date();
+      dateInput.value = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    }
+
+    async function submitViolation(event) {
+      event.preventDefault();
+      const form = event.target;
+      const formData = new FormData(form);
+      const studentId = Number(formData.get("student_id"));
+      const button = document.getElementById("saveViolationButton");
+      const date = new Date(formData.get("violation_date"));
+      const payload = {
+        violations_id: Number(formData.get("violations_id")),
+        violation_date: date.toISOString(),
+        teacher_name: formData.get("teacher_name") || null,
+        penalty: formData.get("penalty") || null,
+        violation_description: formData.get("violation_description") || null
+      };
+      button.disabled = true;
+      button.textContent = "جارٍ الحفظ...";
+      try {
+        const result = await api(`/students/${studentId}/violations`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        closeDialog();
+        showToast(`تم تسجيل المخالفة رقم ${result.violation_id} بنجاح.`);
+        await loadData();
+        if (state.currentView === "student-profile" && state.profileStudent) {
+          await openStudentDetails(state.profileStudent.student_id, false);
+        }
+      } catch (error) {
+        showToast(error.message, true);
+        button.disabled = false;
+        button.innerHTML = `${icon("check")}حفظ المخالفة`;
+      }
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = document.getElementById("loginButton");
+      const errorElement = document.getElementById("loginError");
+      errorElement.textContent = "";
+      errorElement.classList.remove("success");
+      button.disabled = true;
+      button.textContent = "جارٍ التحقق...";
+      const formData = new FormData(form);
+      try {
+        const result = await api("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: formData.get("email"), password: formData.get("password") })
+        });
+        form.reset();
+        showApp(result.user);
+        setView("overview");
+        await loadData();
+      } catch (error) {
+        errorElement.textContent = translateText(error.message);
+      } finally {
+        button.disabled = false;
+        button.innerHTML = `دخول إلى النظام ${icon("chevron")}`;
+      }
+    }
+
+    async function logout() {
+      try {
+        await api("/logout", { method: "POST" });
+      } catch (error) {
+        showToast(error.message, true);
+      }
+      showLogin();
+    }
+
+    document.addEventListener("click", event => {
+      const nav = event.target.closest("[data-nav]");
+      if (nav) {
+        setView(nav.dataset.nav);
+        return;
+      }
+      const action = event.target.closest("[data-action]");
+      if (!action) return;
+      switch (action.dataset.action) {
+        case "toggle-theme":
+          setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+          break;
+        case "toggle-language":
+          setLanguage(language === "ar" ? "en" : "ar");
+          break;
+        case "toggle-menu":
+          document.body.classList.toggle("sidebar-open");
+          break;
+        case "close-menu":
+          document.body.classList.remove("sidebar-open");
+          break;
+        case "reload":
+          loadData();
+          break;
+        case "logout":
+          logout();
+          break;
+        case "new-violation":
+          openViolationForm();
+          break;
+        case "new-student":
+          openStudentForm();
+          break;
+        case "edit-student":
+          openStudentForm(action.dataset.id);
+          break;
+        case "delete-student":
+          removeStudent(action.dataset.id);
+          break;
+        case "new-account":
+          openAccountForm();
+          break;
+        case "delete-account":
+          removeAccount(action.dataset.email);
+          break;
+        case "reset-account-password":
+          openAccountPasswordForm(action.dataset.email);
+          break;
+        case "load-more-students":
+          state.studentLimit += 30;
+          renderDirectory();
+          break;
+        case "delete-violation":
+          if (window.confirm("هل تريد حذف هذه المخالفة نهائيًا؟")) {
+            api(`/students/${action.dataset.studentId}/violations/${action.dataset.id}`, { method: "DELETE" })
+              .then(async () => {
+                showToast("تم حذف المخالفة.");
+                await loadData();
+                await openStudentDetails(action.dataset.studentId);
+              })
+              .catch(error => showToast(error.message, true));
+          }
+          break;
+        case "add-violation":
+          closeDialog();
+          openViolationForm(action.dataset.id);
+          break;
+        case "export-student-report": {
+          const studentId = Number(action.dataset.id);
+          if (!Number.isInteger(studentId) || studentId < 1) {
+            showToast("رمز الطالب غير صالح.", true);
+            break;
+          }
+          exportReport(null, { studentId, button: action });
+          break;
+        }
+        case "details":
+          openStudentDetails(action.dataset.id);
+          break;
+        case "back-to-students":
+          backToStudents();
+          break;
+        case "close-dialog":
+          closeDialog();
+          break;
+        case "filter-class":
+          state.classFilter = action.dataset.id;
+          document.getElementById("classFilter").value = state.classFilter;
+          setView("students");
+          renderDirectory();
+          break;
+        case "toggle-password": {
+          const password = document.getElementById("loginPassword");
+          password.type = password.type === "password" ? "text" : "password";
+          action.setAttribute("aria-label", password.type === "password" ? "إظهار كلمة المرور" : "إخفاء كلمة المرور");
+          break;
+        }
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", handleLogin);
+    document.getElementById("dialogBackdrop").addEventListener("click", event => {
+      if (event.target.id === "dialogBackdrop") closeDialog();
+    });
+    document.getElementById("studentSearch").addEventListener("input", event => {
+      state.searchText = event.target.value;
+      state.studentLimit = 30;
+      renderDirectory();
+    });
+    document.getElementById("studentSearch").addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        renderDirectory();
+      }
+    });
+    document.getElementById("studentProfileContent").addEventListener("input", event => {
+      if (event.target.id === "profileViolationSearch") filterProfileViolations();
+    });
+    document.getElementById("studentProfileContent").addEventListener("change", event => {
+      if (event.target.id === "profileViolationLevel") filterProfileViolations();
+    });
+    document.getElementById("overviewSearch").addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        setView("students");
+        document.getElementById("studentSearch").value = event.currentTarget.value;
+        state.searchText = event.currentTarget.value.trim();
+        state.studentLimit = 30;
+        renderDirectory();
+      }
+    });
+    document.getElementById("classFilter").addEventListener("change", event => {
+      state.classFilter = event.target.value;
+      state.studentLimit = 30;
+      renderDirectory();
+    });
+    document.getElementById("dialogContent").addEventListener("submit", event => {
+      if (event.target.id === "violationForm") submitViolation(event);
+      if (event.target.id === "studentForm") submitStudent(event);
+      if (event.target.id === "accountForm") submitAccount(event);
+      if (event.target.id === "accountPasswordForm") submitAccountPassword(event);
+    });
+    document.getElementById("reportForm").addEventListener("submit", exportReport);
+    document.getElementById("passwordChangeForm").addEventListener("submit", submitPasswordChange);
+    document.getElementById("settingsTheme").addEventListener("change", event => setTheme(event.target.value));
+    document.getElementById("settingsLanguage").addEventListener("change", event => setLanguage(event.target.value));
+    document.addEventListener("error", event => {
+      if (event.target instanceof HTMLImageElement && event.target.classList.contains("student-photo")) {
+        event.target.remove();
+      }
+    }, true);
+    window.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeDialog();
+        document.body.classList.remove("sidebar-open");
+      }
+      const card = event.target.closest(".mobile-student-card[data-action='details']");
+      if (card && event.target === card && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        openStudentDetails(card.dataset.id);
+      }
+    });
+    window.addEventListener("popstate", () => {
+      const match = window.location.hash.match(/^#\/students\/(\d+)$/);
+      if (match) {
+        openStudentDetails(match[1], false);
+      } else {
+        state.profileStudent = null;
+        setView("students");
+        renderDirectory();
+      }
+    });
+    let mobileStudentLayout = window.matchMedia("(max-width: 600px)").matches;
+    window.matchMedia("(max-width: 600px)").addEventListener("change", event => {
+      if (mobileStudentLayout === event.matches) return;
+      mobileStudentLayout = event.matches;
+      renderDirectory();
+    });
+
+    try {
+      setTheme(localStorage.getItem("school-theme") || "light");
+    } catch (_) {
+      setTheme("light");
+    }
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+    document.title = language === "en"
+      ? "Student Affairs | Elsewedy International Applied Technology School"
+      : "شؤون الطلاب | السويدي الدولية للتكنولوجيا التطبيقية";
+    document.getElementById("languageButtonLabel").textContent = language === "ar" ? "EN" : "ع";
+    document.getElementById("loginLanguageLabel").textContent = language === "ar" ? "EN" : "ع";
+    document.getElementById("settingsLanguage").value = language;
+    updateDate();
+    translateDocument();
+    api("/session").then(async session => {
+      if (session.authenticated) {
+        showApp(session.user);
+        await loadData();
+        const profileMatch = window.location.hash.match(/^#\/students\/(\d+)$/);
+        if (profileMatch) await openStudentDetails(profileMatch[1], false);
+      } else {
+        showLogin();
+      }
+    }).catch(error => {
+      showLogin();
+      document.getElementById("loginError").textContent = translateText(`تعذر الاتصال بالخادم: ${error.message}`);
+    });
+  </script>
+</body>
+</html>
