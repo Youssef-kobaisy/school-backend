@@ -14,7 +14,7 @@ router = APIRouter(
 class AccountCreate(BaseModel):
     email: EmailStr
     name: str = Field(..., min_length=1, max_length=200)
-    password: str = Field(..., min_length=12, max_length=256)
+    password: str = Field(..., min_length=1, max_length=256)
 
     @field_validator("name")
     @classmethod
@@ -33,7 +33,7 @@ class AccountCreate(BaseModel):
 
 
 class AccountPasswordReset(BaseModel):
-    password: str = Field(..., min_length=12, max_length=256)
+    password: str = Field(..., min_length=1, max_length=256)
 
 
 @router.get("/")

@@ -147,8 +147,12 @@ def update_account_password(email: str, new_password: str, current_password: str
             "UPDATE dbo.accounts SET accounts_password=? WHERE account_id=?",
             (hash_password(new_password), account_id),
         )
+        updated = cursor.rowcount
+        if updated == 0:
+            conn.rollback()
+            return False
         conn.commit()
-        return cursor.rowcount == 1
+        return True
     except Exception:
         conn.rollback()
         raise

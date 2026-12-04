@@ -315,7 +315,7 @@
       cursor: pointer;
     }
     .icon-button:hover { color: var(--red); background: var(--surface-soft); }
-    .menu-button { display: none; }
+    .menu-button { display: inline-grid; }
     .content { width: min(100%, 1480px); margin: 0 auto; padding: 27px clamp(18px, 3.5vw, 48px) 48px; }
     .welcome-banner {
       position: relative;
@@ -667,6 +667,30 @@
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .class-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .student-table th, .student-table td { padding-inline: 10px; }
+    }
+    @media (min-width: 801px) {
+      .sidebar { transition: width .22s ease, flex-basis .22s ease, padding .22s ease; }
+      .app-shell.sidebar-collapsed .sidebar { width: 82px; flex-basis: 82px; padding-inline: 10px; }
+      .sidebar-collapsed .sidebar-brand { display: flex; justify-content: center; padding-inline: 0; }
+      .sidebar-collapsed .sidebar-brand .brand-lockup > div,
+      .sidebar-collapsed .nav-label,
+      .sidebar-collapsed .sidebar-note,
+      .sidebar-collapsed .profile-copy { display: none; }
+      .sidebar-collapsed .sidebar-nav .nav-item { justify-content: center; gap: 0; padding-inline: 0; }
+      .sidebar-collapsed .sidebar-nav .nav-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .sidebar-collapsed .profile { flex-direction: column; justify-content: center; gap: 9px; }
+      .sidebar-collapsed .profile .text-button { padding: 5px; }
+    }
+    @media (max-width: 960px) and (min-width: 801px) {
       .insight-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 800px) {
@@ -679,6 +703,7 @@
       .topbar { min-height: 70px; padding-inline: 16px; }
       .topbar-title { flex: 1; }
       .content { padding: 20px 16px 96px; }
+      .insight-grid { grid-template-columns: 1fr; }
       .student-table th:nth-child(3), .student-table td:nth-child(3) { display: none; }
       .bottom-nav {
         position: fixed;
@@ -858,12 +883,12 @@
       </div>
       <nav class="sidebar-nav" aria-label="القائمة الرئيسية">
         <p class="nav-label">القائمة الرئيسية</p>
-        <button class="nav-item active" type="button" data-nav="overview"><svg class="icon"><use href="#icon-home"/></svg>نظرة عامة</button>
-        <button class="nav-item" type="button" data-nav="students"><svg class="icon"><use href="#icon-users"/></svg>الطلاب</button>
-        <button class="nav-item" type="button" data-nav="classes"><svg class="icon"><use href="#icon-grid"/></svg>الفصول الدراسية</button>
-        <button class="nav-item" type="button" data-nav="reports"><svg class="icon"><use href="#icon-file"/></svg>التقارير</button>
-        <button class="nav-item" type="button" data-nav="settings"><svg class="icon"><use href="#icon-settings"/></svg>الإعدادات</button>
-        <button id="accountsNav" class="nav-item" type="button" data-nav="accounts" hidden><svg class="icon"><use href="#icon-users"/></svg>الحسابات</button>
+        <button class="nav-item active" type="button" data-nav="overview" title="نظرة عامة"><svg class="icon"><use href="#icon-home"/></svg><span class="nav-text">نظرة عامة</span></button>
+        <button class="nav-item" type="button" data-nav="students" title="الطلاب"><svg class="icon"><use href="#icon-users"/></svg><span class="nav-text">الطلاب</span></button>
+        <button class="nav-item" type="button" data-nav="classes" title="الفصول الدراسية"><svg class="icon"><use href="#icon-grid"/></svg><span class="nav-text">الفصول الدراسية</span></button>
+        <button class="nav-item" type="button" data-nav="reports" title="التقارير"><svg class="icon"><use href="#icon-file"/></svg><span class="nav-text">التقارير</span></button>
+        <button class="nav-item" type="button" data-nav="settings" title="الإعدادات"><svg class="icon"><use href="#icon-settings"/></svg><span class="nav-text">الإعدادات</span></button>
+        <button id="accountsNav" class="nav-item" type="button" data-nav="accounts" title="الحسابات" hidden><svg class="icon"><use href="#icon-users"/></svg><span class="nav-text">الحسابات</span></button>
       </nav>
       <div class="sidebar-spacer"></div>
       <div class="sidebar-note"><strong>متابعة آمنة ومنظمة</strong><span>تُحفظ المخالفات على ملف الطالب لتسهيل المتابعة من فريق شؤون الطلاب.</span></div>
@@ -876,7 +901,7 @@
 
     <div class="main-area">
       <header class="topbar">
-        <button class="icon-button menu-button" type="button" aria-label="فتح القائمة" data-action="toggle-menu"><svg class="icon"><use href="#icon-menu"/></svg></button>
+        <button class="icon-button menu-button" type="button" aria-label="فتح القائمة" title="طي القائمة" aria-expanded="true" data-action="toggle-menu"><svg class="icon"><use href="#icon-menu"/></svg></button>
         <div class="topbar-title">
           <h1 id="pageTitle">نظرة عامة</h1>
           <p id="pageSubtitle">متابعة يومية لشؤون الطلاب والمخالفات</p>
@@ -972,7 +997,7 @@
         </section>
 
         <section id="accountsPanel" data-view-panel="accounts" hidden>
-          <div class="section-heading"><div><h2>إدارة الحسابات</h2><p>إنشاء حسابات المختصين وإدارة الوصول إلى النظام</p></div><button class="btn btn-primary btn-small" type="button" data-action="new-account"><svg class="icon"><use href="#icon-plus"/></svg>إضافة حساب</button></div>
+          <div class="section-heading"><div><h2>إدارة الحسابات</h2><p>إنشاء حسابات المختصين وإدارة الوصول إلى النظام</p><p>كلمات المرور الحالية مجزأة ولا يمكن عرضها؛ أعد تعيين كلمة المرور لإنشاء واحدة جديدة.</p></div><button class="btn btn-primary btn-small" type="button" data-action="new-account"><svg class="icon"><use href="#icon-plus"/></svg>إضافة حساب</button></div>
           <div id="accountList" class="account-list"><div class="loading-state">جارٍ تحميل الحسابات...</div></div>
         </section>
 
@@ -987,11 +1012,11 @@
             </article>
             <article class="settings-card">
               <h3>تغيير كلمة المرور</h3>
-              <p>أدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة من 12 حرفًا على الأقل. ستحتاج إلى تسجيل الدخول مجددًا بعد الحفظ.</p>
+              <p>أدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة. يمكن أن تكون من حرف واحد، لكن كلمة المرور القصيرة أسهل في التخمين. ستحتاج إلى تسجيل الدخول مجددًا بعد الحفظ.</p>
               <form id="passwordChangeForm">
-                <div class="field"><label for="currentPassword">كلمة المرور الحالية</label><input id="currentPassword" class="field-control" name="current_password" type="password" autocomplete="current-password" maxlength="256" required></div>
-                <div class="field"><label for="newPassword">كلمة المرور الجديدة</label><input id="newPassword" class="field-control" name="new_password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></div>
-                <div class="field"><label for="confirmPassword">تأكيد كلمة المرور الجديدة</label><input id="confirmPassword" class="field-control" name="confirm_password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></div>
+                <div class="field"><label for="currentPassword">كلمة المرور الحالية</label><div class="password-wrap"><input id="currentPassword" class="field-control" name="current_password" type="password" autocomplete="current-password" maxlength="256" required><button class="password-toggle" type="button" aria-label="إظهار كلمة المرور" title="إظهار كلمة المرور" data-action="toggle-password" data-target="currentPassword"><svg class="icon"><use href="#icon-eye"/></svg></button></div></div>
+                <div class="field"><label for="newPassword">كلمة المرور الجديدة</label><div class="password-wrap"><input id="newPassword" class="field-control" name="new_password" type="password" autocomplete="new-password" maxlength="256" required><button class="password-toggle" type="button" aria-label="إظهار كلمة المرور" title="إظهار كلمة المرور" data-action="toggle-password" data-target="newPassword"><svg class="icon"><use href="#icon-eye"/></svg></button></div></div>
+                <div class="field"><label for="confirmPassword">تأكيد كلمة المرور الجديدة</label><div class="password-wrap"><input id="confirmPassword" class="field-control" name="confirm_password" type="password" autocomplete="new-password" maxlength="256" required><button class="password-toggle" type="button" aria-label="إظهار كلمة المرور" title="إظهار كلمة المرور" data-action="toggle-password" data-target="confirmPassword"><svg class="icon"><use href="#icon-eye"/></svg></button></div></div>
                 <button id="changePasswordButton" class="btn btn-primary" type="submit">حفظ كلمة المرور</button>
               </form>
             </article>
@@ -1109,8 +1134,11 @@
       ["تصدير ملف Excel", "Export Excel"], ["إدارة الحسابات", "Manage accounts"],
       ["إنشاء حسابات المختصين وإدارة الوصول إلى النظام", "Create staff accounts and manage access"],
       ["إضافة حساب", "Add account"], ["إضافة حساب جديد", "Add a new account"],
-      ["اسم الموظف", "Staff name"], ["كلمة مرور مؤقتة (12 حرفًا على الأقل)", "Temporary password (at least 12 characters)"],
-      ["سلّم كلمة المرور للموظف بطريقة آمنة. لا تُعرض أو تُرسل عبر النظام بعد حفظ الحساب.", "Share the password securely. It cannot be viewed again after saving."],
+      ["اسم الموظف", "Staff name"], ["كلمة مرور مؤقتة", "Temporary password"],
+      ["سلّم كلمة المرور للموظف بطريقة آمنة. لا تُعرض أو تُرسل عبر النظام بعد حفظ الحساب. كلمة المرور القصيرة أسهل في التخمين. استخدم كلمة مرور قوية وفريدة متى أمكن.", "Share the password securely. It cannot be viewed again after saving. Short passwords are easier to guess, so use a strong, unique password whenever possible."],
+      ["كلمات المرور الحالية مجزأة ولا يمكن عرضها؛ أعد تعيين كلمة المرور لإنشاء واحدة جديدة.", "Existing passwords are hashed and cannot be viewed. Reset a password to create a new one."],
+      ["كلمة المرور القصيرة أسهل في التخمين. استخدم كلمة مرور قوية وفريدة متى أمكن.", "Short passwords are easier to guess. Use a strong, unique password whenever possible."],
+      ["كلمة المرور تُحفظ بصيغة مجزأة ولا يمكن عرضها لاحقًا.", "Passwords are stored as one-way hashes and cannot be viewed later."],
       ["إنشاء الحساب", "Create account"], ["مالك النظام", "System owner"], ["مدير المدرسة", "School principal"],
       ["أخصائي شؤون الطلاب", "Student affairs specialist"], ["أخصائي", "Specialist"], ["حسابك", "Your account"],
       ["إعدادات الحساب والموقع", "Account and site settings"],
@@ -1119,7 +1147,7 @@
       ["تُحفظ هذه التفضيلات على هذا الجهاز فقط.", "These preferences are saved on this device only."],
       ["لون الموقع", "Theme"], ["فاتح (أبيض)", "Light (white)"], ["داكن", "Dark"],
       ["لغة الموقع", "Language"], ["العربية", "Arabic"], ["تغيير كلمة المرور", "Change password"],
-      ["أدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة من 12 حرفًا على الأقل. ستحتاج إلى تسجيل الدخول مجددًا بعد الحفظ.", "Enter your current password and choose a new one with at least 12 characters. You will need to sign in again."],
+      ["أدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة. يمكن أن تكون من حرف واحد، لكن كلمة المرور القصيرة أسهل في التخمين. ستحتاج إلى تسجيل الدخول مجددًا بعد الحفظ.", "Enter your current password and choose a new one. It can be one character, but short passwords are easier to guess. You will need to sign in again."],
       ["كلمة المرور الحالية", "Current password"], ["كلمة المرور الجديدة", "New password"],
       ["تأكيد كلمة المرور الجديدة", "Confirm new password"], ["حفظ كلمة المرور", "Save password"],
       ["تم تغيير كلمة المرور. سجّل الدخول باستخدام كلمة المرور الجديدة.", "Password changed. Sign in with your new password."],
@@ -1146,17 +1174,17 @@
       ["فتح التقارير", "Open reports"], ["عرض الطلاب", "View students"],
       ["عرض", "View"], ["طالب إضافي", "more students"],
       ["إظهار كلمة المرور", "Show password"], ["إخفاء كلمة المرور", "Hide password"],
+      ["طي القائمة", "Collapse menu"], ["فتح القائمة", "Open menu"],
       ["رسم يوضح توزيع المخالفات حسب الدرجة", "Chart showing violations by level"],
       ["إجمالي الحالات", "Total cases"], ["درجة أولى", "Level one"], ["درجة ثانية", "Level two"],
       ["درجة ثالثة", "Level three"], ["درجة رابعة", "Level four"],
       ["تم تغيير كلمة المرور. سجّل الدخول باستخدام كلمة المرور الجديدة.", "Password changed. Sign in with your new password."],
-      ["كلمة المرور الجديدة يجب ألا تقل عن 12 حرفًا.", "The new password must be at least 12 characters."],
       ["تأكيد كلمة المرور غير مطابق.", "The password confirmation does not match."],
       ["تم تحديث كلمة المرور. أبلغ صاحب الحساب بها بطريقة آمنة.", "Password updated. Share it with the account holder securely."],
       ["إعادة تعيين كلمة المرور", "Reset password"],
       ["سيُطلب من الموظف استخدام كلمة المرور الجديدة عند تسجيل الدخول القادم.", "The staff member will use the new password at their next sign-in."],
       ["كلمة مرور جديدة لـ", "New password for"],
-      ["يجب ألا تقل كلمة المرور عن 12 حرفًا. أرسلها للموظف عبر قناة آمنة.", "Use at least 12 characters. Send it through a secure channel."],
+      ["كلمة المرور القصيرة أسهل في التخمين. استخدم كلمة مرور قوية وفريدة متى أمكن، وأرسلها للموظف عبر قناة آمنة.", "Short passwords are easier to guess. Use a strong, unique password whenever possible and share it securely."],
       ["لأسباب أمنية، غيّر كلمة مرور حسابك من الإعدادات.", "For security, change your own password in Settings."],
       ["تم إنشاء الحساب.", "Account created."], ["تعذر العثور على بيانات الطالب.", "Student not found."],
       ["إدارة بيانات الطلاب مخصصة لمالك النظام.", "Only the system owner can manage student records."],
@@ -1284,8 +1312,8 @@
       openDialog(`
         <div class="dialog-head"><div><h2 id="dialogTitle">إعادة تعيين كلمة المرور</h2><p>سيُطلب من الموظف استخدام كلمة المرور الجديدة عند تسجيل الدخول القادم.</p></div><button class="dialog-close" type="button" data-action="close-dialog" aria-label="إغلاق">×</button></div>
         <form id="accountPasswordForm" class="form-grid" data-email="${escapeHtml(account.email)}">
-          <div class="field full"><label for="resetAccountPassword">كلمة مرور جديدة لـ ${escapeHtml(account.name)}</label><input id="resetAccountPassword" class="field-control" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></div>
-          <div class="form-help full">يجب ألا تقل كلمة المرور عن 12 حرفًا. أرسلها للموظف عبر قناة آمنة.</div>
+          <div class="field full"><label for="resetAccountPassword">كلمة مرور جديدة لـ ${escapeHtml(account.name)}</label><div class="password-wrap"><input id="resetAccountPassword" class="field-control" name="password" type="password" autocomplete="new-password" maxlength="256" required><button class="password-toggle" type="button" aria-label="إظهار كلمة المرور" title="إظهار كلمة المرور" data-action="toggle-password" data-target="resetAccountPassword"><svg class="icon"><use href="#icon-eye"/></svg></button></div></div>
+          <div class="form-help full">كلمة المرور القصيرة أسهل في التخمين. استخدم كلمة مرور قوية وفريدة متى أمكن، وأرسلها للموظف عبر قناة آمنة.</div>
           <div class="dialog-actions full"><button class="btn btn-secondary" type="button" data-action="close-dialog">إلغاء</button><button id="resetAccountPasswordButton" class="btn btn-primary" type="submit">حفظ كلمة المرور</button></div>
         </form>`);
     }
@@ -1316,10 +1344,6 @@
       const currentPassword = String(values.get("current_password") || "");
       const newPassword = String(values.get("new_password") || "");
       const confirmPassword = String(values.get("confirm_password") || "");
-      if (newPassword.length < 12) {
-        showToast("كلمة المرور الجديدة يجب ألا تقل عن 12 حرفًا.", true);
-        return;
-      }
       if (newPassword !== confirmPassword) {
         showToast("تأكيد كلمة المرور غير مطابق.", true);
         return;
@@ -1425,6 +1449,18 @@
       if (state.students.length) renderViolationChart();
     }
 
+    function updateMenuButton() {
+      const button = document.querySelector(".menu-button");
+      if (!button) return;
+      const expanded = window.matchMedia("(min-width: 801px)").matches
+        ? !document.getElementById("appShell").classList.contains("sidebar-collapsed")
+        : document.body.classList.contains("sidebar-open");
+      const label = expanded ? "طي القائمة" : "فتح القائمة";
+      button.setAttribute("aria-expanded", String(expanded));
+      button.setAttribute("aria-label", label);
+      button.title = label;
+    }
+
     function setLanguage(nextLanguage) {
       if (nextLanguage !== "ar" && nextLanguage !== "en") return;
       try { localStorage.setItem("school-language", nextLanguage); }
@@ -1454,7 +1490,7 @@
         students: "دليل الطلاب وسجلات المتابعة",
         classes: "عرض الفصول والطلاب المسجلين بها",
         reports: "تصدير سجل المخالفات حسب الفترة والفصل والدرجة",
-        accounts: "إنشاء حسابات المختصين وإدارة الوصول",
+        accounts: "إنشاء حسابات المختصين وإدارة الوصول إلى النظام",
         settings: "إعدادات اللغة والمظهر وكلمة المرور",
         "student-profile": state.profileStudent
           ? `السجل الدراسي للطالب ${state.profileStudent.name}`
@@ -1477,6 +1513,7 @@
       document.getElementById("pageTitle").textContent = names[view];
       document.getElementById("pageSubtitle").textContent = subtitles[view];
       document.body.classList.remove("sidebar-open");
+      updateMenuButton();
       if (view === "accounts") loadAccounts();
       translateDocument();
     }
@@ -1790,7 +1827,7 @@
         state.accounts = data.accounts || [];
         target.innerHTML = state.accounts.length ? state.accounts.map(account => `
           <article class="account-row">
-            <div><strong>${escapeHtml(account.name)}</strong><small>${escapeHtml(account.email)} · ${account.role === "admin" ? "مالك النظام" : account.role === "principal" ? "مدير المدرسة" : "أخصائي"}</small></div>
+            <div><strong>${escapeHtml(account.name)}</strong><small>${escapeHtml(account.email)} · <span>${account.role === "admin" ? "مالك النظام" : account.role === "principal" ? "مدير المدرسة" : "أخصائي"}</span></small></div>
             <div class="account-row-actions">
               ${account.email.toLowerCase() === state.user.email.toLowerCase()
                 ? `<span class="class-badge">حسابك</span>`
@@ -1809,12 +1846,12 @@
         return;
       }
       openDialog(`
-        <div class="dialog-head"><div><h2 id="dialogTitle">إضافة حساب جديد</h2><p>كلمة المرور تُحفظ مشفرة ولا يمكن عرضها لاحقًا.</p></div><button class="dialog-close" type="button" data-action="close-dialog" aria-label="إغلاق">×</button></div>
+        <div class="dialog-head"><div><h2 id="dialogTitle">إضافة حساب جديد</h2><p>كلمة المرور تُحفظ بصيغة مجزأة ولا يمكن عرضها لاحقًا.</p></div><button class="dialog-close" type="button" data-action="close-dialog" aria-label="إغلاق">×</button></div>
         <form id="accountForm" class="form-grid">
           <div class="field full"><label for="accountName">اسم الموظف</label><input id="accountName" class="field-control" name="name" maxlength="200" required></div>
           <div class="field full"><label for="accountEmail">البريد الإلكتروني</label><input id="accountEmail" class="field-control" name="email" type="email" maxlength="254" required></div>
-          <div class="field full"><label for="accountPassword">كلمة مرور مؤقتة (12 حرفًا على الأقل)</label><input id="accountPassword" class="field-control" name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></div>
-          <div class="form-help full">سلّم كلمة المرور للموظف بطريقة آمنة. لا تُعرض أو تُرسل عبر النظام بعد حفظ الحساب.</div>
+          <div class="field full"><label for="accountPassword">كلمة مرور مؤقتة</label><div class="password-wrap"><input id="accountPassword" class="field-control" name="password" type="password" maxlength="256" autocomplete="new-password" required><button class="password-toggle" type="button" aria-label="إظهار كلمة المرور" title="إظهار كلمة المرور" data-action="toggle-password" data-target="accountPassword"><svg class="icon"><use href="#icon-eye"/></svg></button></div></div>
+          <div class="form-help full">سلّم كلمة المرور للموظف بطريقة آمنة. لا تُعرض أو تُرسل عبر النظام بعد حفظ الحساب. كلمة المرور القصيرة أسهل في التخمين. استخدم كلمة مرور قوية وفريدة متى أمكن.</div>
           <div class="dialog-actions full"><button class="btn btn-secondary" type="button" data-action="close-dialog">إلغاء</button><button id="saveAccountButton" class="btn btn-primary" type="submit">${icon("check")}إنشاء الحساب</button></div>
         </form>`);
     }
@@ -2148,10 +2185,16 @@
           setLanguage(language === "ar" ? "en" : "ar");
           break;
         case "toggle-menu":
-          document.body.classList.toggle("sidebar-open");
+          if (window.matchMedia("(min-width: 801px)").matches) {
+            document.getElementById("appShell").classList.toggle("sidebar-collapsed");
+          } else {
+            document.body.classList.toggle("sidebar-open");
+          }
+          updateMenuButton();
           break;
         case "close-menu":
           document.body.classList.remove("sidebar-open");
+          updateMenuButton();
           break;
         case "reload":
           loadData();
@@ -2224,9 +2267,12 @@
           renderDirectory();
           break;
         case "toggle-password": {
-          const password = document.getElementById("loginPassword");
+          const password = document.getElementById(action.dataset.target || "loginPassword");
+          if (!password) break;
           password.type = password.type === "password" ? "text" : "password";
-          action.setAttribute("aria-label", password.type === "password" ? "إظهار كلمة المرور" : "إخفاء كلمة المرور");
+          const label = password.type === "password" ? "إظهار كلمة المرور" : "إخفاء كلمة المرور";
+          action.setAttribute("aria-label", label);
+          action.title = label;
           break;
         }
       }
@@ -2286,6 +2332,7 @@
       if (event.key === "Escape") {
         closeDialog();
         document.body.classList.remove("sidebar-open");
+        updateMenuButton();
       }
       const card = event.target.closest(".mobile-student-card[data-action='details']");
       if (card && event.target === card && (event.key === "Enter" || event.key === " ")) {
@@ -2309,6 +2356,7 @@
       mobileStudentLayout = event.matches;
       renderDirectory();
     });
+    window.addEventListener("resize", updateMenuButton);
 
     try {
       setTheme(localStorage.getItem("school-theme") || "light");
@@ -2323,6 +2371,7 @@
     document.getElementById("languageButtonLabel").textContent = language === "ar" ? "EN" : "ع";
     document.getElementById("loginLanguageLabel").textContent = language === "ar" ? "EN" : "ع";
     document.getElementById("settingsLanguage").value = language;
+    updateMenuButton();
     updateDate();
     translateDocument();
     api("/session").then(async session => {

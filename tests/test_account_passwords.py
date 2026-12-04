@@ -67,6 +67,32 @@ class UpdateAccountPasswordTests(unittest.TestCase):
         hash_password.assert_called_once_with("a-strong-new-password")
         self.connection.commit.assert_called_once()
 
+    @patch("database.accounts.hash_password", return_value="new-hash")
+    @patch("database.accounts.connect_to_database")
+    def test_unknown_update_row_count_still_reports_success(self, connect, hash_password):
+        connect.return_value = self.connection
+        self.cursor.rowcount = -1
+
+        updated = update_account_password("staff@example.com", "x")
+
+        self.assertTrue(updated)
+        hash_password.assert_called_once_with("x")
+        self.connection.commit.assert_called_once()
+        self.connection.rollback.assert_not_called()
+
+    @patch("database.accounts.hash_password", return_value="new-hash")
+    @patch("database.accounts.connect_to_database")
+    def test_zero_update_row_count_rolls_back(self, connect, hash_password):
+        connect.return_value = self.connection
+        self.cursor.rowcount = 0
+
+        updated = update_account_password("staff@example.com", "x")
+
+        self.assertFalse(updated)
+        hash_password.assert_called_once_with("x")
+        self.connection.rollback.assert_called_once()
+        self.connection.commit.assert_not_called()
+
     @patch("database.accounts.connect_to_database")
     def test_missing_account_returns_false(self, connect):
         connect.return_value = self.connection
