@@ -62,6 +62,27 @@ def root():
     return FileResponse(Path(__file__).with_name("index.html"))
 
 
+@app.get("/manifest.webmanifest", include_in_schema=False)
+def app_manifest():
+    return FileResponse(
+        Path(__file__).with_name("manifest.webmanifest"),
+        media_type="application/manifest+json",
+        headers={"Cache-Control": "no-cache"},
+    )
+
+
+@app.get("/service-worker.js", include_in_schema=False)
+def service_worker():
+    return FileResponse(
+        Path(__file__).with_name("service-worker.js"),
+        media_type="application/javascript",
+        headers={
+            "Cache-Control": "no-cache",
+            "Service-Worker-Allowed": "/",
+        },
+    )
+
+
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "School Backend API"}

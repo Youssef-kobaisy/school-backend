@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c81924">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="شؤون الطلاب">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/app-icon-192.png">
   <title>شؤون الطلاب | السويدي الدولية للتكنولوجيا التطبيقية</title>
   <style>
     :root {
@@ -912,6 +917,7 @@
     <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.6 2.77-.08-.02a1.7 1.7 0 0 0-1.8.38l-.06.05h-3.2l-.04-.07a1.7 1.7 0 0 0-1.57-.93 1.7 1.7 0 0 0-1.57.93l-.04.07h-3.2l-.06-.05a1.7 1.7 0 0 0-1.8-.38l-.08.02-1.6-2.77.06-.06A1.7 1.7 0 0 0 3.5 15l-.06-.04v-3.2l.07-.04a1.7 1.7 0 0 0 .93-1.57 1.7 1.7 0 0 0-.93-1.57l-.07-.04v-3.2l.05-.06a1.7 1.7 0 0 0 .38-1.8l-.02-.08 2.77-1.6.06.06a1.7 1.7 0 0 0 1.88.34l.04-.06h3.2l.04.07a1.7 1.7 0 0 0 1.57.93 1.7 1.7 0 0 0 1.57-.93l.04-.07h3.2l.06.05a1.7 1.7 0 0 0 1.8.38l.08-.02 1.6 2.77-.06.06A1.7 1.7 0 0 0 20.5 9l.06.04v3.2l-.07.04a1.7 1.7 0 0 0-.93 1.57 1.7 1.7 0 0 0 .93 1.57z"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
     <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
@@ -988,6 +994,7 @@
         <button class="nav-item" type="button" data-nav="classes" title="الفصول الدراسية"><svg class="icon"><use href="#icon-grid"/></svg><span class="nav-text">الفصول الدراسية</span></button>
         <button class="nav-item" type="button" data-nav="reports" title="التقارير"><svg class="icon"><use href="#icon-file"/></svg><span class="nav-text">التقارير</span></button>
         <button class="nav-item" type="button" data-nav="settings" title="الإعدادات"><svg class="icon"><use href="#icon-settings"/></svg><span class="nav-text">الإعدادات</span></button>
+        <button id="installAppButton" class="nav-item" type="button" data-action="install-app" title="تنزيل التطبيق"><svg class="icon"><use href="#icon-download"/></svg><span class="nav-text">تنزيل التطبيق</span></button>
         <button id="accountsNav" class="nav-item" type="button" data-nav="accounts" title="الحسابات" hidden><svg class="icon"><use href="#icon-users"/></svg><span class="nav-text">الحسابات</span></button>
       </nav>
       <div class="sidebar-spacer"></div>
@@ -1164,6 +1171,13 @@
     };
 
     const translations = new Map([
+      ["تنزيل التطبيق", "Install app"],
+      ["تم تثبيت التطبيق.", "The app is installed."],
+      ["التطبيق مثبت بالفعل.", "The app is already installed."],
+      ["لم يتم تثبيت التطبيق.", "App installation was cancelled."],
+      ["على iPhone أو iPad، افتح الموقع في Safari، واضغط «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية».", "On iPhone or iPad, open this site in Safari, tap Share, then Add to Home Screen."],
+      ["لا يظهر خيار التثبيت هنا. افتح قائمة المتصفح واختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.", "If installation is unavailable here, open your browser menu and choose Install app or Add to Home Screen."],
+      ["تعذر بدء التثبيت. حاول استخدام قائمة المتصفح لإضافة التطبيق إلى الشاشة الرئيسية.", "Could not start installation. Use your browser menu to add the app to your home screen."],
       ["جارٍ تجهيز النظام...", "Preparing the portal..."],
       ["جارٍ التحقق...", "Signing in..."],
       ["جارٍ تحديث البيانات...", "Updating data..."],
@@ -1499,6 +1513,7 @@
 
     const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"></use></svg>`;
     let toastTimer;
+    let deferredInstallPrompt = null;
     const loadingButtons = new WeakMap();
 
     function startButtonLoading(button, message, compact = false) {
@@ -1611,6 +1626,50 @@
       toastTimer = setTimeout(() => toast.classList.remove("show"), 3300);
     }
 
+    function isInstalledApp() {
+      return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    }
+
+    function updateInstallAppButton() {
+      document.getElementById("installAppButton").hidden = isInstalledApp();
+    }
+
+    async function installApp() {
+      if (isInstalledApp()) {
+        showToast("التطبيق مثبت بالفعل.");
+        return;
+      }
+      if (!deferredInstallPrompt) {
+        const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        showToast(isAppleMobile
+          ? "على iPhone أو iPad، افتح الموقع في Safari، واضغط «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية»."
+          : "لا يظهر خيار التثبيت هنا. افتح قائمة المتصفح واختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.");
+        return;
+      }
+      const promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice.outcome === "dismissed") showToast("لم يتم تثبيت التطبيق.");
+      } catch (error) {
+        console.error("Could not start app installation:", error);
+        showToast("تعذر بدء التثبيت. حاول استخدام قائمة المتصفح لإضافة التطبيق إلى الشاشة الرئيسية.", true);
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      updateInstallAppButton();
+      showToast("تم تثبيت التطبيق.");
+    });
+    updateInstallAppButton();
+
     function setTheme(theme) {
       if (theme !== "light" && theme !== "dark") theme = "light";
       document.documentElement.dataset.theme = theme;
@@ -1710,11 +1769,6 @@
       return String(student.name || "طالب بدون اسم");
     }
 
-    function studentInitials(name) {
-      const parts = name.trim().split(/\s+/).filter(Boolean);
-      return parts.slice(0, 2).map(part => part[0]).join("") || "ط";
-    }
-
     function studentPhotoSource(value) {
       if (typeof value !== "string" || !value.trim()) return "";
       const source = value.trim();
@@ -1732,10 +1786,10 @@
       return "";
     }
 
-    function studentAvatar(student, name) {
+    function studentAvatar(student) {
       const source = studentPhotoSource(student.image_);
-      const photo = source ? `<img class="student-photo" src="${escapeHtml(source)}" alt="" loading="lazy">` : "";
-      return `<div class="avatar">${escapeHtml(studentInitials(name))}${photo}</div>`;
+      if (!source) return "";
+      return `<div class="avatar"><img class="student-photo" src="${escapeHtml(source)}" alt="" loading="lazy"></div>`;
     }
 
     function getFilteredStudents() {
@@ -1778,7 +1832,7 @@
         const className = student.class_name || `فصل ${student.class_id ?? "—"}`;
         const levels = [student.level_1_count, student.level_2_count, student.level_3_count, student.level_4_count].map(value => Number(value || 0));
         return `<tr>
-          <td><div class="student-cell">${studentAvatar(student, name)}<div><button class="student-open-button" type="button" data-action="details" data-id="${Number(student.student_id)}">${escapeHtml(name)}</button><small>رقم الطالب: ${escapeHtml(student.student_id ?? "—")}</small></div></div></td>
+          <td><div class="student-cell">${studentAvatar(student)}<div><button class="student-open-button" type="button" data-action="details" data-id="${Number(student.student_id)}">${escapeHtml(name)}</button><small>رقم الطالب: ${escapeHtml(student.student_id ?? "—")}</small></div></div></td>
           <td><span class="class-badge">${escapeHtml(className)}</span></td>
           <td>${escapeHtml(student.ssin ?? "—")}</td>
           <td><div class="level-counts"><span class="level-pill">${levels[0]}</span><span class="level-pill">${levels[1]}</span><span class="level-pill ${levels[2] ? "high" : ""}">${levels[2]}</span><span class="level-pill ${levels[3] ? "high" : ""}">${levels[3]}</span></div></td>
@@ -1791,7 +1845,7 @@
         const className = student.class_name || `فصل ${student.class_id ?? "—"}`;
         const levels = [student.level_1_count, student.level_2_count, student.level_3_count, student.level_4_count].map(value => Number(value || 0));
         return `<article class="mobile-student-card student-card" tabindex="0" role="button" data-action="details" data-id="${Number(student.student_id)}" aria-label="فتح ملف ${escapeHtml(name)}">
-          <div class="mobile-student-top"><div class="student-cell">${studentAvatar(student, name)}<div><strong>${escapeHtml(name)}</strong><small>رقم الطالب: ${escapeHtml(student.student_id ?? "—")}</small></div></div><span class="class-badge">${escapeHtml(className)}</span></div>
+          <div class="mobile-student-top"><div class="student-cell">${studentAvatar(student)}<div><strong>${escapeHtml(name)}</strong><small>رقم الطالب: ${escapeHtml(student.student_id ?? "—")}</small></div></div><span class="class-badge">${escapeHtml(className)}</span></div>
           <div class="mobile-student-meta"><span class="student-meta-label">المخالفات</span><div class="level-counts"><span class="level-pill">${levels[0]}</span><span class="level-pill">${levels[1]}</span><span class="level-pill ${levels[2] ? "high" : ""}">${levels[2]}</span><span class="level-pill ${levels[3] ? "high" : ""}">${levels[3]}</span></div></div>
           ${compact ? "" : `<div class="mobile-student-actions">${studentActions(student)}</div>`}
         </article>`;
@@ -2180,7 +2234,7 @@
         <section class="profile-hero">
           <button class="profile-back" type="button" data-action="back-to-students">${icon("chevron")}العودة إلى الطلاب</button>
           <div class="profile-main">
-            ${studentAvatar(student, student.name)}
+            ${studentAvatar(student)}
             <div>
               <h2>${escapeHtml(student.name)}</h2>
               <span class="student-code"><span>رمز الطالب</span><strong>${escapeHtml(student.student_id)}</strong></span>
@@ -2392,6 +2446,9 @@
       const action = event.target.closest("[data-action]");
       if (!action) return;
       switch (action.dataset.action) {
+        case "install-app":
+          installApp();
+          break;
         case "toggle-theme":
           setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
           break;
@@ -2590,6 +2647,12 @@
     updateMenuButton();
     updateDate();
     translateDocument();
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js", { scope: "/" })
+          .catch(error => console.error("Service worker registration failed:", error));
+      }, { once: true });
+    }
     api("/session").then(async session => {
       if (session.authenticated) {
         showApp(session.user);
