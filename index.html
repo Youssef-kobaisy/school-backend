@@ -426,6 +426,19 @@
     }
     .section-heading h2 { margin: 0; font-size: 16px; }
     .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .students-heading-actions { display: flex; align-items: center; gap: 10px; }
+    .student-count-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
     .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .stat-card {
       min-height: 128px;
@@ -868,6 +881,8 @@
       .chart-wrap { height: 190px; }
       .section-heading { align-items: flex-start; }
       .section-heading h2 { font-size: 14px; }
+      .students-heading-actions { width: 100%; justify-content: space-between; }
+      .student-count-chip { padding: 5px 8px; font-size: 10px; }
       .dialog { padding: 17px; }
       .form-grid { grid-template-columns: 1fr; }
       .form-grid > .full { grid-column: auto; }
@@ -884,6 +899,7 @@
     <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
     <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></symbol>
     <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></symbol>
     <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
     <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
     <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
@@ -1028,6 +1044,7 @@
               <p>اختصارات للمهام الأكثر استخدامًا</p>
               <div class="quick-actions">
                 <button class="btn btn-secondary" type="button" data-nav="students"><svg class="icon"><use href="#icon-users"/></svg>عرض الطلاب</button>
+                <button class="btn btn-secondary" type="button" data-action="new-student"><svg class="icon"><use href="#icon-plus"/></svg>إضافة طالب</button>
                 <button class="btn btn-secondary" type="button" data-nav="reports"><svg class="icon"><use href="#icon-file"/></svg>فتح التقارير</button>
                 <button class="btn btn-primary" type="button" data-action="new-violation"><svg class="icon"><use href="#icon-plus"/></svg>تسجيل مخالفة</button>
               </div>
@@ -1046,7 +1063,13 @@
         </section>
 
         <section id="studentsPanel" data-view-panel="students" hidden>
-          <div class="section-heading"><div><h2>دليل الطلاب</h2><p>ابحث عن الطالب أو صفِّ القائمة حسب الفصل</p></div><div style="display:flex;align-items:center;gap:12px"><span class="status-line"><span class="status-dot"></span><span id="studentCountLabel">0 طالب</span></span><button id="addStudentButton" class="btn btn-primary btn-small" type="button" data-action="new-student" hidden><svg class="icon"><use href="#icon-plus"/></svg>إضافة طالب</button></div></div>
+          <div class="section-heading">
+            <div><h2>دليل الطلاب</h2><p>ابحث عن الطالب أو صفِّ القائمة حسب الفصل؛ الإضافة والتعديل متاحان لكل الحسابات.</p></div>
+            <div class="students-heading-actions">
+              <span class="student-count-chip"><span class="status-dot"></span><span id="studentCountLabel">0 طالب</span></span>
+              <button id="addStudentButton" class="btn btn-primary btn-small" type="button" data-action="new-student" hidden><svg class="icon"><use href="#icon-plus"/></svg>إضافة طالب</button>
+            </div>
+          </div>
           <div class="toolbar">
             <label class="search-control"><svg class="icon"><use href="#icon-search"/></svg><input id="studentSearch" class="field-control" type="search" placeholder="اسم الطالب أو رقم الطالب"></label>
             <div class="toolbar-actions">
@@ -1208,6 +1231,7 @@
       ["تحديث البيانات", "Refresh data"], ["دليل الطلاب", "Student directory"],
       ["ابحث عن الطالب أو صفِّ القائمة حسب الفصل", "Search students or filter by class"],
       ["طالب", "students"], ["إضافة طالب", "Add student"], ["اسم الطالب أو رقم الطالب", "Student name or ID"],
+      ["ابحث عن الطالب أو صفِّ القائمة حسب الفصل؛ الإضافة والتعديل متاحان لكل الحسابات.", "Search or filter students by class; all accounts can add and edit records."],
       ["تصفية حسب الفصل", "Filter by class"], ["تحديث", "Refresh"], ["كل الفصول", "All classes"],
       ["الطالب", "Student"], ["الفصل", "Class"], ["الرقم القومي", "National ID"],
       ["المخالفات", "Violations"], ["الإجراءات", "Actions"], ["السجل", "Record"],
@@ -1292,7 +1316,6 @@
       ["كلمة المرور القصيرة أسهل في التخمين. استخدم كلمة مرور قوية وفريدة متى أمكن، وأرسلها للموظف عبر قناة آمنة.", "Short passwords are easier to guess. Use a strong, unique password whenever possible and share it securely."],
       ["لأسباب أمنية، غيّر كلمة مرور حسابك من الإعدادات.", "For security, change your own password in Settings."],
       ["تم إنشاء الحساب.", "Account created."], ["تعذر العثور على بيانات الطالب.", "Student not found."],
-      ["إدارة بيانات الطلاب مخصصة لمالك النظام.", "Only the system owner can manage student records."],
       ["تعذر تحميل ملف الطالب وسجل المتابعة...", "Loading student record..."],
       ["جارٍ تحميل ملف الطالب...", "Loading student record..."],
       ["1.1 — التأخر عن الطابور الصباحي أو عدم المشاركة فيه دون عذر مقبول", "1.1 — Late to or absent from morning assembly without an accepted excuse"],
@@ -1346,7 +1369,6 @@
       ["Please sign in to continue", "سجّل الدخول للمتابعة"],
       ["Your session expired or your password changed", "انتهت الجلسة أو تم تغيير كلمة المرور"],
       ["Only the system owner can manage accounts", "إدارة الحسابات مخصصة لمالك النظام فقط"],
-      ["Only the system owner can manage student records", "إدارة بيانات الطلاب مخصصة لمالك النظام فقط"],
       ["Current password is incorrect", "كلمة المرور الحالية غير صحيحة"],
       ["Use the account settings page to change your own password", "غيّر كلمة مرورك من إعدادات الحساب"],
       ["Account not found", "الحساب غير موجود"]
@@ -1568,7 +1590,7 @@
       document.getElementById("profileName").textContent = displayName;
       document.getElementById("profileAvatar").textContent = displayName.trim().charAt(0).toUpperCase() || "م";
       document.getElementById("accountsNav").hidden = state.user.role !== "admin";
-      document.getElementById("addStudentButton").hidden = state.user.role !== "admin";
+      document.getElementById("addStudentButton").hidden = !state.user;
       document.getElementById("profileRole").textContent = state.user.role === "admin"
         ? "مالك النظام"
         : state.user.role === "principal" ? "مدير المدرسة" : "أخصائي شؤون الطلاب";
@@ -1728,13 +1750,16 @@
 
     function studentActions(student) {
       const studentId = Number(student.student_id);
-      const adminActions = state.user?.role === "admin" ? `
-        <button class="btn btn-secondary btn-small" type="button" data-action="edit-student" data-id="${studentId}">تعديل</button>
-        <button class="btn btn-secondary btn-small" type="button" data-action="delete-student" data-id="${studentId}">حذف</button>` : "";
+      const editAction = state.user
+        ? `<button class="btn btn-secondary btn-small" type="button" data-action="edit-student" data-id="${studentId}">${icon("edit")}تعديل</button>`
+        : "";
+      const deleteAction = state.user?.role === "admin"
+        ? `<button class="btn btn-secondary btn-small" type="button" data-action="delete-student" data-id="${studentId}">حذف</button>`
+        : "";
       return `<div class="row-actions">
         <button class="btn btn-secondary btn-small" type="button" data-action="details" data-id="${studentId}">${icon("eye")}السجل</button>
         <button class="btn btn-soft btn-small" type="button" data-action="add-violation" data-id="${studentId}">${icon("plus")}مخالفة</button>
-        ${adminActions}
+        ${editAction}${deleteAction}
       </div>`;
     }
 
@@ -1919,10 +1944,6 @@
     }
 
     function openStudentForm(studentId = null) {
-      if (state.user?.role !== "admin") {
-        showToast("إدارة بيانات الطلاب مخصصة لمالك النظام.", true);
-        return;
-      }
       const student = studentId === null
         ? null
         : state.students.find(item => Number(item.student_id) === Number(studentId));
@@ -2150,8 +2171,8 @@
             </div>
           </article>`;
       }).join("") : `<div class="empty-state">لا توجد مخالفات مسجلة على هذا الطالب حتى الآن.</div>`;
-      const adminActions = state.user?.role === "admin"
-        ? `<button class="btn btn-secondary btn-small" type="button" data-action="edit-student" data-id="${Number(student.student_id)}">تعديل بيانات الطالب</button>`
+      const studentEditAction = state.user
+        ? `<button class="btn btn-secondary btn-small" type="button" data-action="edit-student" data-id="${Number(student.student_id)}">${icon("edit")}تعديل بيانات الطالب</button>`
         : "";
 
       document.getElementById("studentProfileContent").innerHTML = `
@@ -2168,7 +2189,7 @@
           <div class="profile-actions">
             <button class="btn btn-primary btn-small" type="button" data-action="add-violation" data-id="${Number(student.student_id)}">${icon("plus")}تسجيل مخالفة</button>
             <button class="btn btn-secondary btn-small" type="button" data-action="export-student-report" data-id="${Number(student.student_id)}">${icon("file")}تصدير ملف الطالب</button>
-            ${adminActions}
+            ${studentEditAction}
           </div>
         </section>
         <div class="profile-section-head">

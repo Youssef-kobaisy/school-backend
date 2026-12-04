@@ -44,7 +44,7 @@ class StudentWrite(BaseModel):
         return normalized
 
 
-@router.post("/", status_code=201, dependencies=[Depends(require_admin)])
+@router.post("/", status_code=201)
 def create_student_record(payload: StudentWrite):
     result = create_student(
         name=payload.name.strip(),
@@ -67,7 +67,7 @@ def read_students():
     return result
 
 
-@router.put("/{student_id}", dependencies=[Depends(require_admin)])
+@router.put("/{student_id}")
 def update_student_record(student_id: int, payload: StudentWrite):
     result = update_student(
         student_id=student_id,
