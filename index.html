@@ -455,7 +455,32 @@
     .row-actions { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
     .row-actions .btn .icon { width: 15px; height: 15px; }
     .mobile-students { display: none; }
-    .mobile-students.compact-preview { display: grid; }
+    .mobile-students.compact-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 12px;
+    }
+    .compact-preview .mobile-student-card {
+      display: grid;
+      gap: 13px;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      text-align: start;
+    }
+    .compact-preview .mobile-student-top { display: flex; align-items: center; gap: 10px; }
+    .compact-preview .mobile-student-top .student-cell { flex: 1; min-width: 0; }
+    .compact-preview .mobile-student-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 11px;
+      border-top: 1px solid var(--line);
+    }
+    .compact-preview .student-meta-label { color: var(--muted); font-size: 10px; }
     .empty-state, .loading-state {
       padding: 38px 20px;
       border: 1px dashed var(--line);
@@ -669,26 +694,7 @@
       .student-table th, .student-table td { padding-inline: 10px; }
     }
     @media (min-width: 801px) {
-      .sidebar { transition: width .22s ease, flex-basis .22s ease, padding .22s ease; }
-      .app-shell.sidebar-collapsed .sidebar { width: 82px; flex-basis: 82px; padding-inline: 10px; }
-      .sidebar-collapsed .sidebar-brand { display: flex; justify-content: center; padding-inline: 0; }
-      .sidebar-collapsed .sidebar-brand .brand-lockup > div,
-      .sidebar-collapsed .nav-label,
-      .sidebar-collapsed .sidebar-note,
-      .sidebar-collapsed .profile-copy { display: none; }
-      .sidebar-collapsed .sidebar-nav .nav-item { justify-content: center; gap: 0; padding-inline: 0; }
-      .sidebar-collapsed .sidebar-nav .nav-text {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
-      .sidebar-collapsed .profile { flex-direction: column; justify-content: center; gap: 9px; }
-      .sidebar-collapsed .profile .text-button { padding: 5px; }
+      .app-shell.sidebar-collapsed .sidebar { display: none; }
     }
     @media (max-width: 960px) and (min-width: 801px) {
       .insight-grid { grid-template-columns: 1fr; }
@@ -704,6 +710,7 @@
       .topbar-title { flex: 1; }
       .content { padding: 20px 16px 96px; }
       .insight-grid { grid-template-columns: 1fr; }
+      .mobile-students.compact-preview { grid-template-columns: 1fr; }
       .student-table th:nth-child(3), .student-table td:nth-child(3) { display: none; }
       .bottom-nav {
         position: fixed;
@@ -1320,7 +1327,7 @@
 
     async function submitAccountPassword(event) {
       event.preventDefault();
-      const form = event.currentTarget;
+      const form = event.target;
       const button = document.getElementById("resetAccountPasswordButton");
       button.disabled = true;
       try {
@@ -1606,7 +1613,7 @@
         return `<article class="mobile-student-card student-card" tabindex="0" role="button" data-action="details" data-id="${Number(student.student_id)}" aria-label="فتح ملف ${escapeHtml(name)}">
           <div class="mobile-student-top"><div class="student-cell">${studentAvatar(student, name)}<div><strong>${escapeHtml(name)}</strong><small>رقم الطالب: ${escapeHtml(student.student_id ?? "—")}</small></div></div><span class="class-badge">${escapeHtml(className)}</span></div>
           <div class="mobile-student-meta"><span class="student-meta-label">المخالفات</span><div class="level-counts"><span class="level-pill">${levels[0]}</span><span class="level-pill">${levels[1]}</span><span class="level-pill ${levels[2] ? "high" : ""}">${levels[2]}</span><span class="level-pill ${levels[3] ? "high" : ""}">${levels[3]}</span></div></div>
-          <div class="mobile-student-actions">${studentActions(student)}</div>
+          ${compact ? "" : `<div class="mobile-student-actions">${studentActions(student)}</div>`}
         </article>`;
       }).join("")}</div>`;
       const remaining = compact ? 0 : Math.max(0, students.length - visibleStudents.length);
@@ -1773,7 +1780,7 @@
 
     async function submitStudent(event) {
       event.preventDefault();
-      const form = event.currentTarget;
+      const form = event.target;
       const formData = new FormData(form);
       const studentId = form.dataset.id;
       const ssin = String(formData.get("ssin") || "").trim();
@@ -1858,7 +1865,7 @@
 
     async function submitAccount(event) {
       event.preventDefault();
-      const form = event.currentTarget;
+      const form = event.target;
       const formData = new FormData(form);
       const button = document.getElementById("saveAccountButton");
       button.disabled = true;
