@@ -32,7 +32,7 @@ class UpdateAccountPasswordTests(unittest.TestCase):
         verify.assert_called_once_with("current-password", "stored-hash")
         hash_password.assert_called_once_with("a-strong-new-password")
         self.cursor.execute.assert_any_call(
-            "UPDATE dbo.accounts SET accounts_password=? WHERE account_id=?",
+            "UPDATE dbo.accounts SET accounts_password=%s WHERE account_id=%s",
             ("new-hash", 7),
         )
         self.connection.commit.assert_called_once()

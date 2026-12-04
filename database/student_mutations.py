@@ -5,7 +5,7 @@ def create_student(name: str, class_id: int, ssin: int | None, image_url: str | 
     conn = connect_to_database()
     cursor = conn.cursor()
     try:
-        cursor.execute("SELECT 1 FROM dbo.class WHERE class_id=?", (class_id,))
+        cursor.execute("SELECT 1 FROM dbo.class WHERE class_id=%s", (class_id,))
         if cursor.fetchone() is None:
             return {"status": "error", "message": "Class not found"}
 
@@ -16,7 +16,7 @@ def create_student(name: str, class_id: int, ssin: int | None, image_url: str | 
         cursor.execute(
             """
             INSERT INTO dbo.student (student_id, name, ssin, image_, class_id)
-            VALUES (?, ?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s, %s)
             """,
             (student_id, name, ssin, image_url, class_id),
         )
@@ -40,15 +40,15 @@ def update_student(
     conn = connect_to_database()
     cursor = conn.cursor()
     try:
-        cursor.execute("SELECT 1 FROM dbo.class WHERE class_id=?", (class_id,))
+        cursor.execute("SELECT 1 FROM dbo.class WHERE class_id=%s", (class_id,))
         if cursor.fetchone() is None:
             return {"status": "error", "message": "Class not found"}
 
         cursor.execute(
             """
             UPDATE dbo.student
-            SET name=?, class_id=?, ssin=?, image_=?
-            WHERE student_id=?
+            SET name=%s, class_id=%s, ssin=%s, image_=%s
+            WHERE student_id=%s
             """,
             (name, class_id, ssin, image_url, student_id),
         )
@@ -69,8 +69,8 @@ def delete_student(student_id: int):
     conn = connect_to_database()
     cursor = conn.cursor()
     try:
-        cursor.execute("DELETE FROM dbo.violations WHERE student_id=?", (student_id,))
-        cursor.execute("DELETE FROM dbo.student WHERE student_id=?", (student_id,))
+        cursor.execute("DELETE FROM dbo.violations WHERE student_id=%s", (student_id,))
+        cursor.execute("DELETE FROM dbo.student WHERE student_id=%s", (student_id,))
         deleted = cursor.rowcount
         conn.commit()
         return deleted > 0
@@ -87,7 +87,7 @@ def delete_student_violation(student_id: int, violation_id: int):
     cursor = conn.cursor()
     try:
         cursor.execute(
-            "DELETE FROM dbo.violations WHERE student_id=? AND violation_id=?",
+            "DELETE FROM dbo.violations WHERE student_id=%s AND violation_id=%s",
             (student_id, violation_id),
         )
         deleted = cursor.rowcount

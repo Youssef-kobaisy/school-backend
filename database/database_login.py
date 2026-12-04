@@ -2,7 +2,8 @@ import hashlib
 import os
 from pathlib import Path
 
-import mssql_python
+import certifi
+import pytds
 from dotenv import load_dotenv
 
 from database.passwords import hash_password, verify_password
@@ -23,15 +24,15 @@ def connect_to_database():
             "Missing database configuration: " + ", ".join(missing)
         )
 
-    connection_string = (
-        f"Server={settings['DB_SERVER']};"
-        f"Database={settings['DB_NAME']};"
-        f"UID={settings['DB_USERNAME']};"
-        f"PWD={settings['DB_PASSWORD']};"
-        "Encrypt=yes;"
-        "TrustServerCertificate=yes;"
+    return pytds.connect(
+        dsn=settings["DB_SERVER"],
+        database=settings["DB_NAME"],
+        user=settings["DB_USERNAME"],
+        password=settings["DB_PASSWORD"],
+        port=1433,
+        cafile=certifi.where(),
+        validate_host=True,
     )
-    return mssql_python.connect(connection_string)
 
 
 def close_connection(conn):
@@ -52,7 +53,7 @@ def login_user(email, password):
             """
             SELECT account_id, email, accounts_password, teacher_name
             FROM dbo.accounts
-            WHERE LOWER(email) = LOWER(?)
+            WHERE LOWER(email) = LOWER(%s)
             """,
             (email,),
         )
@@ -70,7 +71,7 @@ def login_user(email, password):
         if needs_rehash:
             stored_password = hash_password(password)
             cursor.execute(
-                "UPDATE dbo.accounts SET accounts_password=? WHERE account_id=?",
+                "UPDATE dbo.accounts SET accounts_password=%s WHERE account_id=%s",
                 (stored_password, account_id),
             )
             conn.commit()

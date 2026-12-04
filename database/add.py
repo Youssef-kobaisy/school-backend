@@ -23,13 +23,13 @@ def add_violation(
     cursor = conn.cursor()
     try:
         # 1. التأكد إن الطالب موجود
-        cursor.execute("SELECT 1 FROM student WHERE student_id = ?", (student_id,))
+        cursor.execute("SELECT 1 FROM student WHERE student_id = %s", (student_id,))
         if cursor.fetchone() is None:
             return {"status": "error", "message": "Student not found"}
 
         # 2. التأكد إن نوع/درجة المخالفة موجود في violations_types
         cursor.execute(
-            "SELECT 1 FROM violations_types WHERE violation_id = ?",
+            "SELECT 1 FROM violations_types WHERE violation_id = %s",
             (violations_id,),
         )
         if cursor.fetchone() is None:
@@ -54,7 +54,7 @@ def add_violation(
                 teacher_name,
                 violation_date
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
         """
         cursor.execute(
             insert_query,

@@ -37,7 +37,7 @@ class ViolationReportTests(unittest.TestCase):
         get_violation_report(student_id=1001)
 
         query, parameters = cursor.execute.call_args.args
-        self.assertIn("s.student_id = ?", query)
+        self.assertIn("s.student_id = %s", query)
         self.assertEqual(parameters, (1001,))
         close_connection.assert_called_once_with(connection)
 

@@ -10,7 +10,7 @@ def account_exists(email: str) -> bool:
     cursor = conn.cursor()
     try:
         cursor.execute(
-            "SELECT COUNT(*) FROM dbo.accounts WHERE LOWER(email)=LOWER(?)",
+            "SELECT COUNT(*) FROM dbo.accounts WHERE LOWER(email)=LOWER(%s)",
             (email,),
         )
         return cursor.fetchone()[0] == 1
@@ -24,7 +24,7 @@ def account_session_version(email: str) -> str | None:
     cursor = conn.cursor()
     try:
         cursor.execute(
-            "SELECT accounts_password FROM dbo.accounts WHERE LOWER(email)=LOWER(?)",
+            "SELECT accounts_password FROM dbo.accounts WHERE LOWER(email)=LOWER(%s)",
             (email,),
         )
         account = cursor.fetchone()
@@ -64,7 +64,7 @@ def create_account(email: str, password: str, teacher_name: str):
             """
             SELECT account_id
             FROM dbo.accounts WITH (TABLOCKX, HOLDLOCK)
-            WHERE LOWER(email) = LOWER(?)
+            WHERE LOWER(email) = LOWER(%s)
             """,
             (email,),
         )
@@ -79,7 +79,7 @@ def create_account(email: str, password: str, teacher_name: str):
         cursor.execute(
             """
             INSERT INTO dbo.accounts (account_id, email, accounts_password, teacher_name)
-            VALUES (?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s)
             """,
             (account_id, email, hash_password(password), teacher_name),
         )
@@ -105,7 +105,7 @@ def delete_account(email: str):
     cursor = conn.cursor()
     try:
         cursor.execute(
-            "DELETE FROM dbo.accounts WHERE LOWER(email) = LOWER(?)",
+            "DELETE FROM dbo.accounts WHERE LOWER(email) = LOWER(%s)",
             (email,),
         )
         deleted = cursor.rowcount
@@ -127,7 +127,7 @@ def update_account_password(email: str, new_password: str, current_password: str
             """
             SELECT account_id, accounts_password
             FROM dbo.accounts
-            WHERE LOWER(email) = LOWER(?)
+            WHERE LOWER(email) = LOWER(%s)
             """,
             (email,),
         )
@@ -144,7 +144,7 @@ def update_account_password(email: str, new_password: str, current_password: str
                 return False
 
         cursor.execute(
-            "UPDATE dbo.accounts SET accounts_password=? WHERE account_id=?",
+            "UPDATE dbo.accounts SET accounts_password=%s WHERE account_id=%s",
             (hash_password(new_password), account_id),
         )
         updated = cursor.rowcount

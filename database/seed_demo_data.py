@@ -31,7 +31,7 @@ def _validate_schema(cursor):
             """
             SELECT COLUMN_NAME
             FROM INFORMATION_SCHEMA.COLUMNS
-            WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = ?
+            WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = %s
             """,
             (table,),
         )
@@ -44,7 +44,7 @@ def _validate_schema(cursor):
             )
 
     cursor.execute(
-        "SELECT COUNT(*) FROM dbo.accounts WHERE LOWER(email)=LOWER(?)",
+        "SELECT COUNT(*) FROM dbo.accounts WHERE LOWER(email)=LOWER(%s)",
         (SUPERADMIN_EMAIL,),
     )
     if cursor.fetchone()[0] != 1:
@@ -57,7 +57,7 @@ def _insert_many(cursor, table, columns, rows):
     if not rows:
         return
     names = ", ".join(f"[{column}]" for column in columns)
-    row_placeholder = "(" + ", ".join("?" for _ in columns) + ")"
+    row_placeholder = "(" + ", ".join("%s" for _ in columns) + ")"
     values_placeholder = ", ".join(row_placeholder for _ in rows)
     parameters = tuple(value for row in rows for value in row)
     cursor.execute(
@@ -103,7 +103,7 @@ def replace_demo_data():
                 """
                 SELECT account_id
                 FROM dbo.accounts WITH (TABLOCKX, HOLDLOCK)
-                WHERE LOWER(email)=LOWER(?)
+                WHERE LOWER(email)=LOWER(%s)
                 """,
                 (email,),
             )
@@ -117,7 +117,7 @@ def replace_demo_data():
             cursor.execute(
                 """
                 INSERT INTO dbo.accounts (account_id, email, accounts_password, teacher_name)
-                VALUES (?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s)
                 """,
                 (account_id, email, hash_password(password), name),
             )

@@ -13,19 +13,19 @@ def get_violation_report(
     filters = []
     parameters = []
     if start_date is not None:
-        filters.append("v.violation_date >= ?")
+        filters.append("v.violation_date >= %s")
         parameters.append(start_date)
     if end_date is not None:
-        filters.append("v.violation_date < DATEADD(day, 1, ?)")
+        filters.append("v.violation_date < DATEADD(day, 1, %s)")
         parameters.append(end_date)
     if violation_level is not None:
-        filters.append("vt.violation_level = ?")
+        filters.append("vt.violation_level = %s")
         parameters.append(violation_level)
     if class_id is not None:
-        filters.append("s.class_id = ?")
+        filters.append("s.class_id = %s")
         parameters.append(class_id)
     if student_id is not None:
-        filters.append("s.student_id = ?")
+        filters.append("s.student_id = %s")
         parameters.append(student_id)
 
     where_clause = f"WHERE {' AND '.join(filters)}" if filters else ""

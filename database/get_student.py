@@ -35,7 +35,7 @@ def get_student_by_name(name):
         return m
     cursor=conn.cursor()
 
-    cursor.execute("select name , class_id ,student_id from student where name like ?", (f'%{name}%',))
+    cursor.execute("select name , class_id ,student_id from student where name like %s", (f'%{name}%',))
     students=rows_to_dicts(cursor)
     close_connection(conn)
     cursor.close()
@@ -70,7 +70,7 @@ def get_student_by_id(student_id: int):
             LEFT JOIN class c ON s.class_id = c.class_id
             LEFT JOIN violations v ON s.student_id = v.student_id
             LEFT JOIN violations_types vt ON v.violations_id = vt.violation_id
-            WHERE s.student_id = ?
+            WHERE s.student_id = %s
             GROUP BY s.student_id, s.name, s.ssin, s.image_, s.class_id, c.class_name
         """
         cursor.execute(student_query, (student_id,))
@@ -93,7 +93,7 @@ def get_student_by_id(student_id: int):
                 v.violation_date
             FROM violations v
             INNER JOIN violations_types vt ON v.violations_id = vt.violation_id
-            WHERE v.student_id = ?
+            WHERE v.student_id = %s
             ORDER BY v.violation_date DESC
         """
         cursor.execute(violations_query, (student_id,))
