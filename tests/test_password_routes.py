@@ -198,6 +198,10 @@ class PasswordRouteTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertIn('id="settingsPanel"', response.text)
+        self.assertIn(
+            '<div id="studentProfileContent"><div class="loading-state">',
+            response.text,
+        )
         self.assertNotIn("chart.umd.min.js", response.text)
 
 

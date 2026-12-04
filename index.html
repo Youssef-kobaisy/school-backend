@@ -352,7 +352,7 @@
     }
     .topbar-title { min-width: 0; }
     .topbar-title h1 { margin: 0; font-size: 18px; font-weight: 800; }
-    .topbar-title p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .topbar-title p { margin: 3px 0 0; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
     .topbar-actions { display: flex; align-items: center; gap: 9px; }
     .icon-button {
       width: 41px;
@@ -609,9 +609,10 @@
     .profile-hero > * { position: relative; z-index: 1; }
     .profile-back { min-height: 36px; margin-bottom: 18px; padding: 6px 10px; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
     .profile-back .icon { transform: rotate(180deg); }
-    .profile-main { display: flex; align-items: center; gap: 16px; }
+    .profile-main { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .profile-main > div { min-width: 0; flex: 1; }
     .profile-main .avatar { width: 76px; height: 76px; border: 3px solid rgba(255,255,255,.82); background: rgba(255,255,255,.16); color: #fff; font-size: 22px; }
-    .profile-main h2 { margin: 0; font-size: clamp(20px, 3vw, 28px); }
+    .profile-main h2 { margin: 0; font-size: clamp(20px, 3vw, 28px); line-height: 1.3; overflow-wrap: anywhere; }
     .profile-main p { margin: 5px 0 0; color: rgba(255,255,255,.8); font-size: 11px; }
     .profile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .profile-actions .btn-secondary { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; }
@@ -1081,7 +1082,7 @@
         </section>
 
         <section id="studentProfilePanel" data-view-panel="student-profile" hidden>
-          <div id="studentProfileContent" class="loading-state">جارٍ تحميل ملف الطالب...</div>
+          <div id="studentProfileContent"><div class="loading-state">جارٍ تحميل ملف الطالب...</div></div>
         </section>
 
         <section id="classesPanel" data-view-panel="classes" hidden>
