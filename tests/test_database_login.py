@@ -2,7 +2,10 @@ import os
 import unittest
 from unittest.mock import patch
 
+from OpenSSL import crypto
+
 from database.database_login import connect_to_database
+from pytds.tls import validate_host
 
 
 class DatabaseConnectionTests(unittest.TestCase):
@@ -47,6 +50,28 @@ class DatabaseConnectionTests(unittest.TestCase):
                 connect_to_database()
 
         pytds_connect.assert_not_called()
+
+    def test_tls_host_validation_accepts_a_matching_subject_alt_name(self):
+        key = crypto.PKey()
+        key.generate_key(crypto.TYPE_RSA, 2048)
+        certificate = crypto.X509()
+        certificate.set_version(2)
+        certificate.set_serial_number(1)
+        certificate.get_subject().CN = "different.example.test"
+        certificate.set_issuer(certificate.get_subject())
+        certificate.gmtime_adj_notBefore(0)
+        certificate.gmtime_adj_notAfter(3600)
+        certificate.set_pubkey(key)
+        certificate.add_extensions(
+            [
+                crypto.X509Extension(
+                    b"subjectAltName", False, b"DNS:sql.example.test"
+                )
+            ]
+        )
+        certificate.sign(key, "sha256")
+
+        self.assertTrue(validate_host(certificate, b"sql.example.test"))
 
 
 if __name__ == "__main__":
